@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasitha Sandun Lakshan — Software Engineer</title>
+  <meta name="description" content="Software Engineer and CS undergraduate at University of Moratuwa. Backend systems, full-stack web apps, and open-source contributor.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ═══════════════════════════════════════════════════════════
+       LEFT SIDEBAR — profile, contact, skills
+       ═══════════════════════════════════════════════════════════ -->
+  <aside class="sidebar">
+
+    <div class="profile-photo">
+      <img src="images/me.jpeg" alt="Hasitha Sandun Lakshan">
+    </div>
+
+    <div class="sidebar-body">
+      <p class="eyebrow">software engineer · cs undergraduate</p>
+      <h1>Hasitha<br>Sandun Lakshan</h1>
+      <p class="role">CSE undergraduate at University of Moratuwa. I build full-stack web apps, backend systems, and cloud-native solutions.</p>
+
+      <nav class="sidebar-links" aria-label="Contact links">
+        <a href="https://github.com/hasithasandunlakshan" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/hasitha-sandun" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:hasiofficial2002@gmail.com">Email</a>
+        <a href="tel:+940707704556">+94 070 770 4556</a>
+      </nav>
+
+      <a class="resume-btn" href="Hasitha Sandun_Resume.pdf" download="Hasitha_Sandun_Resume.pdf">
+        ↓ Download Resume
+      </a>
+
+      <div class="sidebar-skills">
+        <div class="skill-row">
+          <h4>Languages</h4>
+          <p>JavaScript, TypeScript, Java, SQL</p>
+        </div>
+        <div class="skill-row">
+          <h4>Frontend</h4>
+          <p>React, Next.js, React Native</p>
+        </div>
+        <div class="skill-row">
+          <h4>Backend</h4>
+          <p>Spring Boot, NestJS, Express.js, FastAPI</p>
+        </div>
+        <div class="skill-row">
+          <h4>Databases</h4>
+          <p>PostgreSQL, MySQL, MongoDB, Supabase, Firebase</p>
+        </div>
+        <div class="skill-row">
+          <h4>Cloud &amp; DevOps</h4>
+          <p>Docker, GitHub Actions, AWS, DigitalOcean, Terraform, GHCR</p>
+        </div>
+        <div class="skill-row">
+          <h4>Tools</h4>
+          <p>Git, Stripe, Twilio, Octokit</p>
+        </div>
+      </div>
+
+      <p class="sidebar-location">📍 Moratuwa, Sri Lanka</p>
+    </div>
+
+  </aside>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RIGHT MAIN — experience, projects, open source, education
+       ═══════════════════════════════════════════════════════════ -->
+  <main class="main">
+
+    <!-- ── EXPERIENCE ──────────────────────────────────────── -->
+    <section>
+      <div class="section-head">
+        <span class="tag">Experience</span>
+        <span class="rule"></span>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Software Engineer Intern · <span class="org">Tortil Inc</span></span>
+          <span class="entry-meta">Dec 2025 – Current · Colombo</span>
+        </div>
+        <ul>
+          <li>Built a <b>readiness-tracking feature</b> in Spring Boot with per-department shot statuses that combine into a scene-level status using priority rules — updating a scene clears only stale shot statuses.</li>
+          <li>Proposed and built a <b>web dashboard MVP</b> replacing manual Excel &amp; Google Apps Script workflows for script breakdown, schedule editing, and JSON export consumed by the team's FastAPI scheduling algorithm. Now being built into <code>app.tortil.com</code>.</li>
+          <li>Built backend APIs with <b>PostgreSQL</b>, deployed through <b>Docker</b> and <b>GitLab CI/CD</b>.</li>
+        </ul>
+        <div class="stack">Java · Spring Boot · FastAPI · PostgreSQL · Docker · GitLab CI/CD · React</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Software Developer · <span class="org">Busy Ltd</span></span>
+          <span class="entry-meta">Feb 2025 – Dec 2025 · Colombo</span>
+        </div>
+        <ul>
+          <li>Contributed to an <b>e-commerce MVP</b> using Next.js and Firebase, building high-performance pages with SSG, SSR, and client-side components.</li>
+          <li>Applied design patterns for scalable architecture and wrote <b>unit tests with Jest</b> for code reliability.</li>
+          <li>Worked directly with international clients to gather requirements and deliver tailored solutions.</li>
+        </ul>
+        <div class="stack">Next.js · Firebase · TypeScript · Jest</div>
+      </div>
+    </section>
+
+    <!-- ── PROJECTS (dynamic — edit data/projects.md) ──────── -->
+    <section id="section-personal">
+      <div class="section-head">
+        <span class="tag">Projects</span>
+        <span class="rule"></span>
+      </div>
+      <div id="personal-projects">
+        <p class="loading-msg">// loading projects…</p>
+      </div>
+    </section>
+
+    <!-- ── CLIENT WORK (dynamic — edit data/projects.md) ────── -->
+    <section id="section-client">
+      <div class="section-head">
+        <span class="tag">Client Work</span>
+        <span class="rule"></span>
+      </div>
+      <div id="client-projects">
+        <p class="loading-msg">// loading…</p>
+      </div>
+    </section>
+
+    <!-- ── OPEN SOURCE ──────────────────────────────────────── -->
+    <section>
+      <div class="section-head">
+        <span class="tag">Open Source</span>
+        <span class="rule"></span>
+      </div>
+      <p class="lede" style="margin-bottom:1.6rem;">Merged pull requests to projects I use, not toy contributions.</p>
+
+      <div class="os-list">
+        <div class="os-item">
+          <div>
+            <div class="os-repo">supabase/supabase</div>
+            <div class="os-desc">Refactored a Modal component to a Dialog component; fixed a bug in the MCP integration.</div>
+          </div>
+          <span class="merged">merged</span>
+        </div>
+        <div class="os-item">
+          <div>
+            <div class="os-repo">asyncapi/website</div>
+            <div class="os-desc">Fixed dark-mode CSS issues; fixed a build script bug (slugify regex mismatch, SonarCloud duplication) with a minimal-diff constraint; contributed tooling documentation.</div>
+          </div>
+          <span class="merged">merged</span>
+        </div>
+      </div>
+      <div style="margin-top:1.2rem;">
+        <a href="https://hasithasandunlakshan.github.io/.opensource/" target="_blank" rel="noopener" class="os-link">View all contributions</a>
+      </div>
+    </section>
+
+    <!-- ── EDUCATION ────────────────────────────────────────── -->
+    <section>
+      <div class="section-head">
+        <span class="tag">Education</span>
+        <span class="rule"></span>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">BSc (Hons) Computer Science &amp; Engineering · <span class="org">University of Moratuwa</span></span>
+          <span class="entry-meta">Mar 2023 – Present</span>
+        </div>
+        <ul>
+          <li>Faculty of Engineering · Moratuwa, Sri Lanka</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <span>Moratuwa, Sri Lanka</span>
+  <span>Last updated August 2026</span>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     Project loader — parses data/projects.md and renders entries
+     ════════════════════════════════════════════════════════════ -->
+<script>
+  /**
+   * projects.md format (edit that file to add/update projects):
+   *
+   *  # Personal Projects   ← section heading
+   *  # Client Work         ← section heading
+   *
+   *  ## Title              ← starts a project block
+   *  date: ...             ← metadata key: value lines
+   *  stack: ...
+   *  link: ...             ← "View live" link
+   *  repo: ...             ← "View repo" link
+   *  image: ...            ← path to screenshot (relative to portfolio root)
+   *  status: ...           ← e.g. "In progress" (used as date label)
+   *                        ← blank line, then body text
+   *  Free description text.
+   *
+   *  - Bullet one          ← bullet points (**bold** and `code` supported)
+   *  - Bullet two
+   *
+   *  ---                   ← ends the block
+   */
+
+  function parseProjectsMd(text) {
+    const personal = [];
+    const client   = [];
+    let section = null;
+    let proj    = null;
+
+    function save() {
+      if (proj && proj.title) {
+        (section === 'client' ? client : personal).push(proj);
+      }
+      proj = null;
+    }
+
+    for (const raw of text.split('\n')) {
+      if (raw.startsWith('# ')) {
+        save();
+        section = raw.slice(2).trim().toLowerCase().includes('client') ? 'client' : 'personal';
+        continue;
+      }
+      if (raw.trim().startsWith('<!--')) continue;
+      if (raw.startsWith('## ')) {
+        save();
+        proj = { title: raw.slice(3).trim(), bullets: [], description: '' };
+        continue;
+      }
+      if (!proj) continue;
+      if (raw.trim() === '---') { save(); continue; }
+
+      const meta = raw.match(/^([a-z]+):\s*(.+)/);
+      if (meta) { proj[meta[1]] = meta[2].trim(); continue; }
+
+      if (raw.startsWith('- ')) { proj.bullets.push(raw.slice(2).trim()); continue; }
+
+      if (raw.trim()) {
+        proj.description += (proj.description ? ' ' : '') + raw.trim();
+      }
+    }
+    save();
+    return { personal, client };
+  }
+
+  // Inline markdown: **bold** and `code`
+  function md(t) {
+    return t
+      .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
+      .replace(/`(.*?)`/g,       '<code>$1</code>');
+  }
+
+  function renderProject(p) {
+    const label   = p.date || p.status || '';
+    const imgHtml = p.image
+      ? `<div class="entry-img"><img src="${p.image}" alt="${p.title}" loading="lazy"></div>`
+      : '';
+    const desc  = p.description ? `<p class="entry-desc">${md(p.description)}</p>` : '';
+    const bulls = p.bullets.length
+      ? `<ul>${p.bullets.map(b => `<li>${md(b)}</li>`).join('')}</ul>`
+      : '';
+    const stack = p.stack ? `<div class="stack">${p.stack}</div>` : '';
+
+    let links = '';
+    if (p.link) links += `<a href="${p.link}" target="_blank" rel="noopener">View live</a>`;
+    if (p.repo) links += `<a href="${p.repo}" target="_blank" rel="noopener">View repo</a>`;
+    const linkHtml = links ? `<div class="project-link">${links}</div>` : '';
+
+    return `<div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">${p.title}</span>
+        <span class="entry-meta">${label}</span>
+      </div>
+      ${imgHtml}${desc}${bulls}${stack}${linkHtml}
+    </div>`;
+  }
+
+  async function loadProjects() {
+    const pEl = document.getElementById('personal-projects');
+    const cEl = document.getElementById('client-projects');
+    try {
+      const res = await fetch('data/projects.md');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const { personal, client } = parseProjectsMd(await res.text());
+      pEl.innerHTML = personal.map(renderProject).join('') || '<p class="loading-msg">No projects found.</p>';
+      cEl.innerHTML = client.map(renderProject).join('')   || '<p class="loading-msg">No client projects found.</p>';
+    } catch (err) {
+      pEl.innerHTML = `<p class="loading-msg">
+        // Could not load projects — ${err.message}<br>
+        Run: <code>python3 -m http.server 3000</code> then open http://localhost:3000
+      </p>`;
+      cEl.innerHTML = '';
+    }
+  }
+
+  loadProjects();
+</script>
+</body>
+</html>

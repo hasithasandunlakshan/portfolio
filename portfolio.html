@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hasitha Sandun Lakshan — Software Engineer</title>
+<meta name="description" content="Software Engineer and CS undergraduate at University of Moratuwa. Backend systems, full-stack web apps, and open-source contributor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #EEF0EA;
+    --paper: #F6F7F2;
+    --ink: #1C1F1B;
+    --ink-soft: #52564C;
+    --accent: #2F5D50;
+    --accent-2: #B08A2E;
+    --line: #D6D8CE;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap{
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 5rem 1.5rem 6rem;
+  }
+
+  /* ---------- Hero ---------- */
+
+  .eyebrow{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    margin: 0 0 0.9rem;
+  }
+  .eyebrow::before{ content: "// "; color: var(--ink-soft); }
+
+  h1{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(2.3rem, 6vw, 3.2rem);
+    line-height: 1.05;
+    margin: 0 0 0.6rem;
+    letter-spacing: -0.01em;
+  }
+
+  .role{
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    margin: 0 0 1.6rem;
+    max-width: 46ch;
+  }
+
+  .hero-links{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+  }
+
+  .hero-links a{
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 1px;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .hero-links a:hover{ color: var(--accent); border-color: var(--accent); }
+
+  /* ---------- Sections ---------- */
+
+  section{ margin-top: 4.2rem; }
+
+  .section-head{
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .section-head .tag{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .section-head .rule{
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  p.lede{
+    max-width: 58ch;
+    color: var(--ink-soft);
+    font-size: 1rem;
+  }
+
+  /* ---------- Entry (experience / project) ---------- */
+
+  .entry{
+    border-left: 1px solid var(--line);
+    padding: 0 0 1.9rem 1.3rem;
+    position: relative;
+  }
+  .entry:last-child{ padding-bottom: 0; }
+
+  .entry::before{
+    content: "";
+    position: absolute;
+    left: -4.5px;
+    top: 0.35rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1.5px solid var(--accent);
+  }
+
+  .entry-head{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .entry-title{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.15rem;
+  }
+
+  .entry-title .org{ color: var(--accent); }
+
+  .entry-meta{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .entry ul{
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+  .entry li{
+    margin-bottom: 0.45rem;
+    color: var(--ink-soft);
+  }
+  .entry li:last-child{ margin-bottom: 0; }
+  .entry li b{ color: var(--ink); font-weight: 600; }
+
+  .entry .stack{
+    margin-top: 0.7rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent-2);
+  }
+
+  .entry .project-link{
+    margin-top: 0.7rem;
+  }
+  .entry .project-link a{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s;
+  }
+  .entry .project-link a:hover{ border-color: var(--accent); }
+  .entry .project-link a::after{ content: " →"; }
+
+  /* ---------- Project media (screenshot / GIF) ---------- */
+
+  .entry .media{
+    margin: 0.9rem 0;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  .entry .media img{
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Empty state: shown until a real image replaces the placeholder src */
+  .entry .media.is-empty{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 140px;
+    border-style: dashed;
+  }
+  .entry .media.is-empty span{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    text-align: center;
+    padding: 0 1rem;
+  }
+
+  /* ---------- Open source list ---------- */
+
+  .os-list{ display: flex; flex-direction: column; gap: 1rem; }
+
+  .os-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .os-item:last-child{ border-bottom: none; padding-bottom: 0; }
+
+  .os-repo{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .os-desc{ color: var(--ink-soft); font-size: 0.95rem; }
+
+  .merged{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 1px 6px;
+    white-space: nowrap;
+    height: fit-content;
+  }
+
+  /* ---------- Skills ---------- */
+
+  .skills-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.4rem 2rem;
+  }
+  .skill-group h4{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    margin: 0 0 0.5rem;
+    font-weight: 500;
+  }
+  .skill-group p{ margin: 0; font-size: 0.95rem; }
+
+  /* ---------- Footer ---------- */
+
+  footer{
+    margin-top: 5rem;
+    padding-top: 1.8rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+  footer a{ color: var(--ink-soft); }
+
+  @media (max-width: 480px){
+    .wrap{ padding: 3.2rem 1.2rem 4rem; }
+    .entry-head{ flex-direction: column; align-items: flex-start; }
+    .os-item{ flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">software engineer · cs undergraduate</p>
+  <h1>Hasitha Sandun Lakshan</h1>
+  <p class="role">CSE undergraduate at University of Moratuwa. I build full-stack web apps, backend systems, and cloud-native solutions — and contribute to open-source projects I actually use.</p>
+  <div class="hero-links">
+    <a href="https://github.com/hasithasandunlakshan" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/hasitha-sandun" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:hasiofficial2002@gmail.com">Email</a>
+    <a href="tel:+940707704556">+94 070 770 4556</a>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <section>
+    <div class="section-head">
+      <span class="tag">Experience</span>
+      <span class="rule"></span>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Software Engineer Intern · <span class="org">Tortil Inc</span></span>
+        <span class="entry-meta">Dec 2025 – Current · Colombo</span>
+      </div>
+      <ul>
+        <li>Built a <b>readiness-tracking feature</b> in Spring Boot with per-department shot statuses that combine into a scene-level status using priority rules — updating a scene clears only stale shot statuses.</li>
+        <li>Proposed and built a <b>web dashboard MVP</b> replacing manual Excel &amp; Google Apps Script workflows for script breakdown, schedule editing, and JSON export consumed by the team's FastAPI scheduling algorithm. Now being built into <code>app.tortil.com</code>.</li>
+        <li>Built backend APIs with <b>PostgreSQL</b>, deployed through <b>Docker</b> and <b>GitLab CI/CD</b>.</li>
+      </ul>
+      <div class="stack">Java · Spring Boot · FastAPI · PostgreSQL · Docker · GitLab CI/CD · React</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Software Developer · <span class="org">Busy Ltd</span></span>
+        <span class="entry-meta">Feb 2025 – Dec 2025 · Colombo</span>
+      </div>
+      <ul>
+        <li>Contributed to an <b>e-commerce MVP</b> using Next.js and Firebase, building high-performance pages with SSG, SSR, and client-side components.</li>
+        <li>Applied design patterns for scalable architecture and wrote <b>unit tests with Jest</b> for code reliability.</li>
+        <li>Worked directly with international clients to gather requirements and deliver tailored solutions.</li>
+      </ul>
+      <div class="stack">Next.js · Firebase · TypeScript · Jest</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section>
+    <div class="section-head">
+      <span class="tag">Projects</span>
+      <span class="rule"></span>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Agenda — Multi-tenant Booking &amp; Subscription SaaS</span>
+        <span class="entry-meta">Jan 2026 – Jun 2026</span>
+      </div>
+      <ul>
+        <li>Built a <b>bitmask-based scheduling engine</b> representing 24-hour availability windows as binary sequences, reducing slot-conflict checks to constant time.</li>
+        <li>Designed a Supabase/PostgreSQL schema with <b>Row Level Security</b> for data isolation between business accounts.</li>
+        <li>Integrated <b>Stripe</b> for subscription billing with proration logic for mid-cycle plan changes, and <b>Twilio</b> for automated appointment reminders.</li>
+      </ul>
+      <div class="stack">Next.js · Supabase · Stripe · Twilio · Jest · TypeScript</div>
+      <div class="project-link"><a href="https://agenda-online.it/" target="_blank" rel="noopener">View live</a></div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Edelivery.lk — Delivery Logistics Platform</span>
+        <span class="entry-meta">Jan 2026 – Mar 2026</span>
+      </div>
+      <ul>
+        <li>Architected a <b>multi-tenant platform</b> serving Riders, Merchants, and Admin panels with isolated workflows per role.</li>
+        <li>Built an <b>offline-capable PWA</b> in Next.js so riders can keep working through intermittent connectivity.</li>
+        <li>Designed backend <b>microservices in NestJS</b> and PostgreSQL for delivery logistics with multi-tenant data isolation.</li>
+        <li>Set up <b>GitHub Actions CI/CD</b> to build and push Docker images to GHCR for zero-downtime deploys to DigitalOcean.</li>
+      </ul>
+      <div class="stack">NestJS · Next.js · PostgreSQL · Docker · GHCR · DigitalOcean · GitHub Actions</div>
+      <div class="project-link"><a href="https://edelivery.lk" target="_blank" rel="noopener">View live</a></div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">MSRA — Medical Exam Prep Platform</span>
+        <span class="entry-meta">Apr 2025 – May 2025</span>
+      </div>
+      <ul>
+        <li>Built a web application for MSRA exam preparation with user registration, quiz purchase, attempts review, and question commenting.</li>
+        <li>Designed the database and implemented <b>secure authentication</b> and role-based authorization.</li>
+      </ul>
+      <div class="stack">Next.js · MongoDB · TypeScript · Tailwind CSS</div>
+      <div class="project-link"><a href="https://www.acemsra.com/" target="_blank" rel="noopener">View live</a></div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">HostPilot — Short-term Rental Booking SaaS</span>
+        <span class="entry-meta">In progress</span>
+      </div>
+      <ul>
+        <li>Multi-tenant SaaS platform that pre-builds direct booking websites for short-term rental hosts, so they can take bookings without paying OTA commission.</li>
+        <li>Built the frontend around <b>Next.js 15 server components</b> with a multi-tenant theme and section registry pattern.</li>
+      </ul>
+      <div class="stack">Next.js 15 · Supabase · Stripe · TypeScript</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">opensource-showcase · <span class="org">npm v0.1.7</span></span>
+        <span class="entry-meta">Jan 2026 – Current</span>
+      </div>
+      <ul>
+        <li>CLI tool that scans a GitHub account's merged pull requests and generates a structured <code>contributions.json</code> plus a static profile page.</li>
+        <li>Published to npm; built on the <b>GitHub API via Octokit</b> with an interactive setup flow.</li>
+      </ul>
+      <div class="stack">Node.js (ESM) · Octokit · Inquirer.js · Chalk · Ora · Conf</div>
+      <div class="project-link"><a href="https://github.com/hasithasandunlakshan/opensource-showcase" target="_blank" rel="noopener">View repo</a></div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Single-Vendor E-Commerce Platform</span>
+        <span class="entry-meta">Jun 2024 – Nov 2024</span>
+      </div>
+      <ul>
+        <li>Designed and implemented a <b>normalised MySQL database</b> with triggers and stored procedures to automate events and preserve ACID properties through transactions.</li>
+      </ul>
+      <div class="stack">Next.js · MySQL · Tailwind CSS</div>
+      <div class="project-link"><a href="https://github.com/hasithasandunlakshan/DATABASE_PROJECT_SEMESTER3-SINGLE_VENDOR_ECOMMERCE-PLATFORM" target="_blank" rel="noopener">View repo</a></div>
+    </div>
+  </section>
+
+  <!-- OPEN SOURCE -->
+  <section>
+    <div class="section-head">
+      <span class="tag">Open Source</span>
+      <span class="rule"></span>
+    </div>
+    <p class="lede" style="margin-bottom:1.6rem;">Merged pull requests to projects I use, not toy contributions.</p>
+
+    <div class="os-list">
+      <div class="os-item">
+        <div>
+          <div class="os-repo">supabase/supabase</div>
+          <div class="os-desc">Refactored a Modal component to a Dialog component; fixed a bug in the MCP integration.</div>
+        </div>
+        <span class="merged">merged</span>
+      </div>
+      <div class="os-item">
+        <div>
+          <div class="os-repo">asyncapi/website</div>
+          <div class="os-desc">Fixed dark-mode CSS issues; fixed a build script bug (slugify regex mismatch, SonarCloud duplication) with a minimal-diff constraint; contributed tooling documentation.</div>
+        </div>
+        <span class="merged">merged</span>
+      </div>
+    </div>
+    <div style="margin-top:1.2rem;">
+      <a href="https://hasithasandunlakshan.github.io/.opensource/" target="_blank" rel="noopener" style="font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color 0.15s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='transparent'">View all contributions →</a>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section>
+    <div class="section-head">
+      <span class="tag">Education</span>
+      <span class="rule"></span>
+    </div>
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">BSc (Hons) Computer Science &amp; Engineering · <span class="org">University of Moratuwa</span></span>
+        <span class="entry-meta">Mar 2023 – Present</span>
+      </div>
+      <ul>
+        <li>Faculty of Engineering · Moratuwa, Sri Lanka</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section>
+    <div class="section-head">
+      <span class="tag">Skills</span>
+      <span class="rule"></span>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <p>JavaScript, TypeScript, Java, SQL</p>
+      </div>
+      <div class="skill-group">
+        <h4>Frontend</h4>
+        <p>React, Next.js, React Native, HTML/CSS</p>
+      </div>
+      <div class="skill-group">
+        <h4>Backend</h4>
+        <p>Spring Boot, NestJS, Express.js, FastAPI</p>
+      </div>
+      <div class="skill-group">
+        <h4>Databases</h4>
+        <p>PostgreSQL, MySQL, MongoDB, Supabase, Firebase</p>
+      </div>
+      <div class="skill-group">
+        <h4>Cloud &amp; DevOps</h4>
+        <p>Docker, GitHub Actions, AWS (EC2, ECR), DigitalOcean, Terraform, Ansible, GHCR</p>
+      </div>
+      <div class="skill-group">
+        <h4>Tools</h4>
+        <p>Git, Stripe, Twilio, Octokit, npm/Node.js ecosystem</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Moratuwa, Sri Lanka</span>
+    <span>Last updated August 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
