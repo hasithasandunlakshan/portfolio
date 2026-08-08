@@ -183,9 +183,60 @@ h1 {
   min-height: 100vh;
 }
 
-/* ── Sections ────────────────────────────────────────────────── */
+/* ── Sections & Tabs ────────────────────────────────────────── */
 
-section { margin-top: 3.8rem; }
+.tabs {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto; /* For mobile */
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 0 0 0.8rem 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+}
+.tab-btn:hover {
+  color: var(--ink);
+}
+.tab-btn.active {
+  color: var(--accent);
+  font-weight: 500;
+}
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+}
+
+.tab-pane {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+.tab-pane.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+section { margin-top: 2rem; }
 section:first-child { margin-top: 0; }
 
 .section-head {
@@ -391,40 +442,49 @@ footer {
 @media (max-width: 860px) {
   .layout {
     grid-template-columns: 1fr;
-    padding: 0 1.4rem;
+    padding: 0 1.2rem;
   }
 
   .sidebar {
     position: static;
     height: auto;
-    padding: 2.8rem 0 0;
-    overflow: visible;
+    padding: 3rem 0 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
     border-bottom: 1px solid var(--line);
-    padding-bottom: 2.2rem;
-    display: grid;
-    grid-template-columns: 120px 1fr;
-    gap: 0 1.5rem;
-    align-items: start;
   }
 
   .profile-photo {
-    width: 120px;
-    height: 120px;
-    margin-bottom: 0;
-    flex-shrink: 0;
+    width: 140px;
+    height: 140px;
+    border-radius: 10px;
+    margin: 0 auto 1.5rem;
   }
 
-  .sidebar-content { /* wraps everything after photo on mobile */ }
+  .sidebar-links {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .resume-btn {
+    margin: 1rem auto 1.5rem;
+  }
 
   .sidebar-skills {
-    grid-column: 1 / -1;
+    width: 100%;
+    text-align: left;
     margin-top: 1.5rem;
   }
 
   .main {
     border-left: none;
     padding-left: 0;
-    padding-top: 2.8rem;
+    padding-top: 2rem;
   }
 
   footer {
@@ -433,12 +493,12 @@ footer {
 }
 
 @media (max-width: 520px) {
-  .sidebar {
-    grid-template-columns: 1fr;
-  }
   .profile-photo {
-    width: 100px;
-    height: 100px;
+    width: 120px;
+    height: 120px;
+  }
+  .sidebar-links {
+    gap: 1rem;
   }
   .entry-head { flex-direction: column; align-items: flex-start; }
   .os-item { flex-direction: column; }

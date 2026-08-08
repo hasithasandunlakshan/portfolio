@@ -76,8 +76,16 @@
        ═══════════════════════════════════════════════════════════ -->
   <main class="main">
 
+    <div class="tabs">
+      <button class="tab-btn active" data-target="section-experience">Experience</button>
+      <button class="tab-btn" data-target="section-personal">Projects</button>
+      <button class="tab-btn" data-target="section-client">Client Work</button>
+      <button class="tab-btn" data-target="section-os">Open Source</button>
+      <button class="tab-btn" data-target="section-education">Education</button>
+    </div>
+
     <!-- ── EXPERIENCE ──────────────────────────────────────── -->
-    <section>
+    <section id="section-experience" class="tab-pane active">
       <div class="section-head">
         <span class="tag">Experience</span>
         <span class="rule"></span>
@@ -111,7 +119,7 @@
     </section>
 
     <!-- ── PROJECTS (dynamic — edit data/projects.md) ──────── -->
-    <section id="section-personal">
+    <section id="section-personal" class="tab-pane">
       <div class="section-head">
         <span class="tag">Projects</span>
         <span class="rule"></span>
@@ -122,7 +130,7 @@
     </section>
 
     <!-- ── CLIENT WORK (dynamic — edit data/projects.md) ────── -->
-    <section id="section-client">
+    <section id="section-client" class="tab-pane">
       <div class="section-head">
         <span class="tag">Client Work</span>
         <span class="rule"></span>
@@ -133,7 +141,7 @@
     </section>
 
     <!-- ── OPEN SOURCE ──────────────────────────────────────── -->
-    <section>
+    <section id="section-os" class="tab-pane">
       <div class="section-head">
         <span class="tag">Open Source</span>
         <span class="rule"></span>
@@ -162,7 +170,7 @@
     </section>
 
     <!-- ── EDUCATION ────────────────────────────────────────── -->
-    <section>
+    <section id="section-education" class="tab-pane">
       <div class="section-head">
         <span class="tag">Education</span>
         <span class="rule"></span>
@@ -188,29 +196,28 @@
 </footer>
 
 <!-- ═══════════════════════════════════════════════════════════════
-     Project loader — parses data/projects.md and renders entries
+     Project loader and Tabs logic
      ════════════════════════════════════════════════════════════ -->
 <script>
+  // --- Tabs Logic ---
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabPanes = document.querySelectorAll('.tab-pane');
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      // Remove active from all
+      tabBtns.forEach(b => b.classList.remove('active'));
+      tabPanes.forEach(p => p.classList.remove('active'));
+
+      // Add active to clicked
+      btn.classList.add('active');
+      const targetId = btn.getAttribute('data-target');
+      document.getElementById(targetId).classList.add('active');
+    });
+  });
+
   /**
    * projects.md format (edit that file to add/update projects):
-   *
-   *  # Personal Projects   ← section heading
-   *  # Client Work         ← section heading
-   *
-   *  ## Title              ← starts a project block
-   *  date: ...             ← metadata key: value lines
-   *  stack: ...
-   *  link: ...             ← "View live" link
-   *  repo: ...             ← "View repo" link
-   *  image: ...            ← path to screenshot (relative to portfolio root)
-   *  status: ...           ← e.g. "In progress" (used as date label)
-   *                        ← blank line, then body text
-   *  Free description text.
-   *
-   *  - Bullet one          ← bullet points (**bold** and `code` supported)
-   *  - Bullet two
-   *
-   *  ---                   ← ends the block
    */
 
   function parseProjectsMd(text) {
