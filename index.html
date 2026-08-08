@@ -311,7 +311,9 @@
   }
 
   function renderSkillRows(skills) {
-    return skills.map(skill => `
+    return skills
+      .filter(skill => skill.title.toLowerCase() !== 'languages')
+      .map(skill => `
       <div class="skill-row">
         <h4>${skill.title}</h4>
         <p>${md(skill.items)}</p>
