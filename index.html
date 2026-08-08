@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 
 <div class="layout">
 
@@ -39,31 +40,8 @@
         ↓ Download Resume
       </a>
 
-      <div class="sidebar-skills">
-        <div class="skill-row">
-          <h4>Languages</h4>
-          <p>JavaScript, TypeScript, Java, SQL</p>
-        </div>
-        <div class="skill-row">
-          <h4>Frontend</h4>
-          <p>React, Next.js, React Native</p>
-        </div>
-        <div class="skill-row">
-          <h4>Backend</h4>
-          <p>Spring Boot, NestJS, Express.js, FastAPI</p>
-        </div>
-        <div class="skill-row">
-          <h4>Databases</h4>
-          <p>PostgreSQL, MySQL, MongoDB, Supabase, Firebase</p>
-        </div>
-        <div class="skill-row">
-          <h4>Cloud &amp; DevOps</h4>
-          <p>Docker, GitHub Actions, AWS, DigitalOcean, Terraform, GHCR</p>
-        </div>
-        <div class="skill-row">
-          <h4>Tools</h4>
-          <p>Git, Stripe, Twilio, Octokit</p>
-        </div>
+      <div id="sidebar-skills" class="sidebar-skills">
+        <p class="loading-msg">// loading skills…</p>
       </div>
 
       <p class="sidebar-location">📍 Moratuwa, Sri Lanka</p>
@@ -81,6 +59,7 @@
       <button class="tab-btn" data-target="section-personal">Projects</button>
       <button class="tab-btn" data-target="section-client">Client Work</button>
       <button class="tab-btn" data-target="section-os">Open Source</button>
+      <button class="tab-btn" data-target="section-skills">Skills</button>
       <button class="tab-btn" data-target="section-education">Education</button>
     </div>
 
@@ -169,6 +148,17 @@
       </div>
     </section>
 
+    <!-- ── SKILLS (dynamic — edit data/skills.md) ───────────── -->
+    <section id="section-skills" class="tab-pane">
+      <div class="section-head">
+        <span class="tag">Skills</span>
+        <span class="rule"></span>
+      </div>
+      <div id="skills-grid" class="skills-grid">
+        <p class="loading-msg">// loading skills…</p>
+      </div>
+    </section>
+
     <!-- ── EDUCATION ────────────────────────────────────────── -->
     <section id="section-education" class="tab-pane">
       <div class="section-head">
@@ -213,6 +203,9 @@
       btn.classList.add('active');
       const targetId = btn.getAttribute('data-target');
       document.getElementById(targetId).classList.add('active');
+      btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      document.querySelector('.main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.setTimeout(initScrollExperience, 40);
     });
   });
 
@@ -271,7 +264,7 @@
   function renderProject(p) {
     const label   = p.date || p.status || '';
     const imgHtml = p.image
-      ? `<div class="entry-img"><img src="${p.image}" alt="${p.title}" loading="lazy"></div>`
+      ? `<div class="entry-img"><img src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.closest('.entry-img').remove()"></div>`
       : '';
     const desc  = p.description ? `<p class="entry-desc">${md(p.description)}</p>` : '';
     const bulls = p.bullets.length
@@ -293,6 +286,48 @@
     </div>`;
   }
 
+  function parseSkillsMd(text) {
+    const skills = [];
+    let current = null;
+
+    function save() {
+      if (current && current.title && current.items) skills.push(current);
+      current = null;
+    }
+
+    for (const raw of text.split('\n')) {
+      if (raw.startsWith('# ') || raw.trim().startsWith('<!--')) continue;
+      if (raw.startsWith('## ')) {
+        save();
+        current = { title: raw.slice(3).trim(), items: '' };
+        continue;
+      }
+      if (!current || !raw.trim()) continue;
+      current.items += (current.items ? ' ' : '') + raw.trim();
+    }
+
+    save();
+    return skills;
+  }
+
+  function renderSkillRows(skills) {
+    return skills.map(skill => `
+      <div class="skill-row">
+        <h4>${skill.title}</h4>
+        <p>${md(skill.items)}</p>
+      </div>
+    `).join('');
+  }
+
+  function renderSkillCards(skills) {
+    return skills.map(skill => `
+      <div class="skill-card">
+        <h3>${skill.title}</h3>
+        <p>${md(skill.items)}</p>
+      </div>
+    `).join('');
+  }
+
   async function loadProjects() {
     const pEl = document.getElementById('personal-projects');
     const cEl = document.getElementById('client-projects');
@@ -302,16 +337,73 @@
       const { personal, client } = parseProjectsMd(await res.text());
       pEl.innerHTML = personal.map(renderProject).join('') || '<p class="loading-msg">No projects found.</p>';
       cEl.innerHTML = client.map(renderProject).join('')   || '<p class="loading-msg">No client projects found.</p>';
+      initScrollExperience();
     } catch (err) {
       pEl.innerHTML = `<p class="loading-msg">
         // Could not load projects — ${err.message}<br>
         Run: <code>python3 -m http.server 3000</code> then open http://localhost:3000
       </p>`;
       cEl.innerHTML = '';
+      initScrollExperience();
     }
   }
 
+  async function loadSkills() {
+    const sidebarEl = document.getElementById('sidebar-skills');
+    const gridEl = document.getElementById('skills-grid');
+
+    try {
+      const res = await fetch('data/skills.md');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const skills = parseSkillsMd(await res.text());
+      sidebarEl.innerHTML = renderSkillRows(skills) || '<p class="loading-msg">No skills found.</p>';
+      gridEl.innerHTML = renderSkillCards(skills) || '<p class="loading-msg">No skills found.</p>';
+      initScrollExperience();
+    } catch (err) {
+      sidebarEl.innerHTML = '';
+      gridEl.innerHTML = `<p class="loading-msg">// Could not load skills — ${err.message}</p>`;
+      initScrollExperience();
+    }
+  }
+
+  let revealObserver;
+  let scrollProgressHandler;
+
+  function initScrollExperience() {
+    const progress = document.querySelector('.scroll-progress');
+    const revealItems = document.querySelectorAll('.section-head, .entry, .os-item, .skill-card, .lede');
+
+    revealObserver?.disconnect();
+    revealItems.forEach((item, index) => {
+      item.classList.add('reveal');
+      item.style.setProperty('--reveal-delay', `${Math.min(index * 35, 180)}ms`);
+    });
+
+    revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+      });
+    }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
+
+    revealItems.forEach(item => revealObserver.observe(item));
+
+    if (scrollProgressHandler) {
+      window.removeEventListener('scroll', scrollProgressHandler);
+    }
+
+    scrollProgressHandler = function updateProgress() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? window.scrollY / max : 0;
+      progress.style.transform = `scaleX(${Math.min(Math.max(ratio, 0), 1)})`;
+    };
+
+    scrollProgressHandler();
+    window.addEventListener('scroll', scrollProgressHandler, { passive: true });
+  }
+
   loadProjects();
+  loadSkills();
+  initScrollExperience();
 </script>
 </body>
 </html>
