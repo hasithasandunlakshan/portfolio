@@ -363,33 +363,41 @@
   }
 
   function renderExperience(e) {
-    const company = e.company ? ` · <span class="org">${e.company}</span>` : '';
-    const meta = [e.date, e.location].filter(Boolean).join(' · ');
+    const company = e.company ? ` - <span class="org">${e.company}</span>` : '';
     const bulls = e.bullets.length
       ? `<ul>${e.bullets.map(b => `<li>${md(b)}</li>`).join('')}</ul>`
       : '';
     const stack = e.stack ? `<div class="stack">${e.stack}</div>` : '';
 
+    const metaParts = [];
+    if (e.date) metaParts.push(e.date);
+    if (e.location) metaParts.push(e.location);
+    const metaHtml = metaParts.join(' - ');
+
     return `<div class="entry">
       <div class="entry-head">
         <span class="entry-title">${e.title}${company}</span>
-        <span class="entry-meta">${meta}</span>
+        <div class="entry-meta">${metaHtml}</div>
       </div>
       ${bulls}${stack}
     </div>`;
   }
 
   function renderEducation(e) {
-    const institution = e.institution ? ` · <span class="org">${e.institution}</span>` : '';
-    const meta = [e.date, e.location].filter(Boolean).join(' · ');
+    const institution = e.institution ? ` - <span class="org">${e.institution}</span>` : '';
     const bulls = e.bullets.length
       ? `<ul>${e.bullets.map(b => `<li>${md(b)}</li>`).join('')}</ul>`
       : '';
 
+    const metaParts = [];
+    if (e.date) metaParts.push(e.date);
+    if (e.location) metaParts.push(e.location);
+    const metaHtml = metaParts.join(' - ');
+
     return `<div class="entry">
       <div class="entry-head">
         <span class="entry-title">${e.title}${institution}</span>
-        <span class="entry-meta">${meta}</span>
+        <div class="entry-meta">${metaHtml}</div>
       </div>
       ${bulls}
     </div>`;
