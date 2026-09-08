@@ -187,6 +187,24 @@
   const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
   const tabsMenu = document.getElementById('tabs-menu');
 
+  // Set initial active tab based on screen width
+  if (window.innerWidth <= 900) {
+    document.querySelector('.tab-experience').classList.remove('active');
+    document.getElementById('section-experience').classList.remove('active');
+    document.querySelector('.tab-about').classList.add('active');
+    document.getElementById('section-about').classList.add('active');
+  }
+
+  // Handle resize edge cases (switching from mobile to desktop while About is active)
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900 && document.querySelector('.tab-about').classList.contains('active')) {
+      document.querySelector('.tab-about').classList.remove('active');
+      document.getElementById('section-about').classList.remove('active');
+      document.querySelector('.tab-experience').classList.add('active');
+      document.getElementById('section-experience').classList.add('active');
+    }
+  });
+
   // Mobile menu toggle
   if (mobileMenuToggle) {
     mobileMenuToggle.addEventListener('click', (e) => {
