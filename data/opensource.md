@@ -11,8 +11,6 @@
   Separate entries with a blank line + --- + blank line.
 -->
 
-intro: Merged pull requests to projects I use, not toy contributions.
-
 link: https://hasithasandunlakshan.github.io/.opensource/
 linkText: View all contributions
 
