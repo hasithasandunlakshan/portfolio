@@ -104,6 +104,7 @@
         <p class="loading-msg">// loading open source contributions…</p>
       </div>
       <div id="os-link-wrapper" style="margin-top:1.2rem;"></div>
+      <div id="os-showcase-iframe"></div>
     </section>
 
     <!-- ── SKILLS (dynamic — edit data/skills.md) ───────────── -->
@@ -395,19 +396,12 @@
   }
 
   function renderOpensource(e) {
-    const iframeHtml = e.iframe 
-      ? `<iframe src="${e.iframe}" class="os-iframe" loading="lazy" title="${e.title} repository"></iframe>`
-      : '';
-
     return `<div class="os-item">
-      <div class="os-item-header">
-        <div>
-          <div class="os-repo">${e.title}</div>
-          <div class="os-desc">${md(e.description)}</div>
-        </div>
-        <span class="merged">${e.status || 'merged'}</span>
+      <div>
+        <div class="os-repo">${e.title}</div>
+        <div class="os-desc">${md(e.description)}</div>
       </div>
-      ${iframeHtml}
+      <span class="merged">${e.status || 'merged'}</span>
     </div>`;
   }
 
@@ -574,6 +568,7 @@
     const introEl = document.getElementById('os-intro');
     const listEl = document.getElementById('os-list');
     const linkWrapper = document.getElementById('os-link-wrapper');
+    const showcaseIframeWrapper = document.getElementById('os-showcase-iframe');
 
     try {
       const res = await fetch('data/opensource.md');
@@ -585,6 +580,10 @@
 
       if (data.link) {
         linkWrapper.innerHTML = `<a href="${data.link}" target="_blank" rel="noopener" class="os-link">${data.linkText || 'View all contributions'}</a>`;
+      }
+
+      if (data.showcaseiframe) {
+        showcaseIframeWrapper.innerHTML = `<iframe src="${data.showcaseiframe}" class="os-showcase-iframe" loading="lazy" title="Open Source Contributions Showcase"></iframe>`;
       }
 
       initScrollExperience();

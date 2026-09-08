@@ -124,7 +124,7 @@ Node.js, Express, NestJS
 ```
 
 ### `data/opensource.md`
-Open source contributions with optional iframe embeds.
+Open source contributions with a showcase iframe at the end.
 
 ```markdown
 intro: Your intro text about open source contributions
@@ -132,21 +132,19 @@ intro: Your intro text about open source contributions
 link: https://your-contributions-page.com
 linkText: View all contributions
 
+showcaseIframe: https://hasithasandunlakshan.github.io/.opensource/
+
 ---
 
 ## owner/repository
 status: merged
-iframe: https://github.com/owner/repository
 
 Description of your contribution and what you fixed or added.
 
 ---
 ```
 
-**Note:** The `iframe` field will embed a GitHub repository viewer. You can use:
-- Repository URL: `https://github.com/owner/repo`
-- Specific PR: `https://github.com/owner/repo/pull/123`
-- Specific issue: `https://github.com/owner/repo/issues/123`
+**Note:** The `showcaseIframe` field displays ONE iframe at the bottom of the section showing your full opensource showcase website. Individual contributions are listed as simple text items above it.
 
 ## 🎨 Formatting
 
