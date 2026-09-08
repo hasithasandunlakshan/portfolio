@@ -16,27 +16,24 @@
 <div class="layout">
 
   <!-- ═══════════════════════════════════════════════════════════
-       LEFT SIDEBAR — profile, contact, skills
+       LEFT SIDEBAR — profile, contact, skills (loaded from markdown)
        ═══════════════════════════════════════════════════════════ -->
   <aside class="sidebar">
 
-    <div class="profile-photo">
-      <img src="images/me.jpeg" alt="Hasitha Sandun Lakshan">
+    <div id="profile-photo" class="profile-photo">
+      <img src="images/me.jpeg" alt="Loading...">
     </div>
 
     <div class="sidebar-body">
-      <p class="eyebrow">software engineer · cs undergraduate</p>
-      <h1>Hasitha<br>Sandun Lakshan</h1>
-      <p class="role">CSE undergraduate at University of Moratuwa. I build full-stack web apps, backend systems, and cloud-native solutions.</p>
+      <p id="profile-eyebrow" class="eyebrow">// loading…</p>
+      <h1 id="profile-name">Loading…</h1>
+      <p id="profile-role" class="role">// loading profile…</p>
 
-      <nav class="sidebar-links" aria-label="Contact links">
-        <a href="https://github.com/hasithasandunlakshan" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/hasitha-sandun" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:hasiofficial2002@gmail.com">Email</a>
-        <a href="tel:+940707704556">+94 070 770 4556</a>
+      <nav id="sidebar-links" class="sidebar-links" aria-label="Contact links">
+        <span class="loading-msg" style="font-size:0.75rem;">// loading contacts…</span>
       </nav>
 
-      <a class="resume-btn" href="Hasitha Sandun_Resume.pdf" download="Hasitha_Sandun_Resume.pdf">
+      <a id="resume-btn" class="resume-btn" href="#" download>
         ↓ Download Resume
       </a>
 
@@ -44,7 +41,7 @@
         <p class="loading-msg">// loading skills…</p>
       </div>
 
-      <p class="sidebar-location">📍 Moratuwa, Sri Lanka</p>
+      <p id="sidebar-location" class="sidebar-location">📍 Loading…</p>
     </div>
 
   </aside>
@@ -63,37 +60,14 @@
       <button class="tab-btn" data-target="section-education">Education</button>
     </div>
 
-    <!-- ── EXPERIENCE ──────────────────────────────────────── -->
+    <!-- ── EXPERIENCE (dynamic — edit data/experience.md) ───── -->
     <section id="section-experience" class="tab-pane active">
       <div class="section-head">
         <span class="tag">Experience</span>
         <span class="rule"></span>
       </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title">Software Engineer Intern · <span class="org">Tortil Inc</span></span>
-          <span class="entry-meta">Dec 2025 – Current · Colombo</span>
-        </div>
-        <ul>
-          <li>Built a <b>readiness-tracking feature</b> in Spring Boot with per-department shot statuses that combine into a scene-level status using priority rules — updating a scene clears only stale shot statuses.</li>
-          <li>Proposed and built a <b>web dashboard MVP</b> replacing manual Excel &amp; Google Apps Script workflows for script breakdown, schedule editing, and JSON export consumed by the team's FastAPI scheduling algorithm. Now being built into <code>app.tortil.com</code>.</li>
-          <li>Built backend APIs with <b>PostgreSQL</b>, deployed through <b>Docker</b> and <b>GitLab CI/CD</b>.</li>
-        </ul>
-        <div class="stack">Java · Spring Boot · FastAPI · PostgreSQL · Docker · GitLab CI/CD · React</div>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title">Software Developer · <span class="org">Busy Ltd</span></span>
-          <span class="entry-meta">Feb 2025 – Dec 2025 · Colombo</span>
-        </div>
-        <ul>
-          <li>Contributed to an <b>e-commerce MVP</b> using Next.js and Firebase, building high-performance pages with SSG, SSR, and client-side components.</li>
-          <li>Applied design patterns for scalable architecture and wrote <b>unit tests with Jest</b> for code reliability.</li>
-          <li>Worked directly with international clients to gather requirements and deliver tailored solutions.</li>
-        </ul>
-        <div class="stack">Next.js · Firebase · TypeScript · Jest</div>
+      <div id="experience-list">
+        <p class="loading-msg">// loading experience…</p>
       </div>
     </section>
 
@@ -119,33 +93,17 @@
       </div>
     </section>
 
-    <!-- ── OPEN SOURCE ──────────────────────────────────────── -->
+    <!-- ── OPEN SOURCE (dynamic — edit data/opensource.md) ──── -->
     <section id="section-os" class="tab-pane">
       <div class="section-head">
         <span class="tag">Open Source</span>
         <span class="rule"></span>
       </div>
-      <p class="lede" style="margin-bottom:1.6rem;">Merged pull requests to projects I use, not toy contributions.</p>
-
-      <div class="os-list">
-        <div class="os-item">
-          <div>
-            <div class="os-repo">supabase/supabase</div>
-            <div class="os-desc">Refactored a Modal component to a Dialog component; fixed a bug in the MCP integration.</div>
-          </div>
-          <span class="merged">merged</span>
-        </div>
-        <div class="os-item">
-          <div>
-            <div class="os-repo">asyncapi/website</div>
-            <div class="os-desc">Fixed dark-mode CSS issues; fixed a build script bug (slugify regex mismatch, SonarCloud duplication) with a minimal-diff constraint; contributed tooling documentation.</div>
-          </div>
-          <span class="merged">merged</span>
-        </div>
+      <p id="os-intro" class="lede" style="margin-bottom:1.6rem;">// loading…</p>
+      <div id="os-list" class="os-list">
+        <p class="loading-msg">// loading open source contributions…</p>
       </div>
-      <div style="margin-top:1.2rem;">
-        <a href="https://hasithasandunlakshan.github.io/.opensource/" target="_blank" rel="noopener" class="os-link">View all contributions</a>
-      </div>
+      <div id="os-link-wrapper" style="margin-top:1.2rem;"></div>
     </section>
 
     <!-- ── SKILLS (dynamic — edit data/skills.md) ───────────── -->
@@ -159,20 +117,14 @@
       </div>
     </section>
 
-    <!-- ── EDUCATION ────────────────────────────────────────── -->
+    <!-- ── EDUCATION (dynamic — edit data/education.md) ──────── -->
     <section id="section-education" class="tab-pane">
       <div class="section-head">
         <span class="tag">Education</span>
         <span class="rule"></span>
       </div>
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title">BSc (Hons) Computer Science &amp; Engineering · <span class="org">University of Moratuwa</span></span>
-          <span class="entry-meta">Mar 2023 – Present</span>
-        </div>
-        <ul>
-          <li>Faculty of Engineering · Moratuwa, Sri Lanka</li>
-        </ul>
+      <div id="education-list">
+        <p class="loading-msg">// loading education…</p>
       </div>
     </section>
 
@@ -208,6 +160,154 @@
       window.setTimeout(initScrollExperience, 40);
     });
   });
+
+  /**
+   * Parse profile.md
+   */
+  function parseProfileMd(text) {
+    const profile = {};
+    let currentKey = null;
+
+    for (const raw of text.split('\n')) {
+      if (raw.startsWith('# ') || raw.trim().startsWith('<!--')) continue;
+      if (raw.startsWith('## ')) {
+        currentKey = raw.slice(3).trim().toLowerCase();
+        continue;
+      }
+      if (!currentKey || !raw.trim()) continue;
+      profile[currentKey] = raw.trim();
+    }
+    return profile;
+  }
+
+  /**
+   * Parse contact.md
+   */
+  function parseContactMd(text) {
+    const contacts = [];
+    let current = null;
+
+    for (const raw of text.split('\n')) {
+      if (raw.startsWith('# ') || raw.trim().startsWith('<!--')) continue;
+      if (raw.startsWith('## ')) {
+        if (current) contacts.push(current);
+        current = { label: raw.slice(3).trim(), value: '' };
+        continue;
+      }
+      if (!current || !raw.trim()) continue;
+      current.value = raw.trim();
+    }
+    if (current) contacts.push(current);
+    return contacts;
+  }
+
+  /**
+   * Parse experience.md
+   */
+  function parseExperienceMd(text) {
+    const entries = [];
+    let entry = null;
+
+    function save() {
+      if (entry && entry.title) entries.push(entry);
+      entry = null;
+    }
+
+    for (const raw of text.split('\n')) {
+      if (raw.startsWith('# ') || raw.trim().startsWith('<!--')) continue;
+      if (raw.startsWith('## ')) {
+        save();
+        entry = { title: raw.slice(3).trim(), bullets: [] };
+        continue;
+      }
+      if (!entry) continue;
+      if (raw.trim() === '---') { save(); continue; }
+
+      const meta = raw.match(/^([a-z]+):\s*(.+)/);
+      if (meta) { entry[meta[1]] = meta[2].trim(); continue; }
+
+      if (raw.startsWith('- ')) {
+        entry.bullets.push(raw.slice(2).trim());
+      }
+    }
+    save();
+    return entries;
+  }
+
+  /**
+   * Parse education.md
+   */
+  function parseEducationMd(text) {
+    const entries = [];
+    let entry = null;
+
+    function save() {
+      if (entry && entry.title) entries.push(entry);
+      entry = null;
+    }
+
+    for (const raw of text.split('\n')) {
+      if (raw.startsWith('# ') || raw.trim().startsWith('<!--')) continue;
+      if (raw.startsWith('## ')) {
+        save();
+        entry = { title: raw.slice(3).trim(), bullets: [] };
+        continue;
+      }
+      if (!entry) continue;
+      if (raw.trim() === '---') { save(); continue; }
+
+      const meta = raw.match(/^([a-z]+):\s*(.+)/);
+      if (meta) { entry[meta[1]] = meta[2].trim(); continue; }
+
+      if (raw.startsWith('- ')) {
+        entry.bullets.push(raw.slice(2).trim());
+      }
+    }
+    save();
+    return entries;
+  }
+
+  /**
+   * Parse opensource.md
+   */
+  function parseOpensourceMd(text) {
+    const data = { intro: '', link: '', linkText: '', entries: [] };
+    let entry = null;
+
+    function save() {
+      if (entry && entry.title) data.entries.push(entry);
+      entry = null;
+    }
+
+    for (const raw of text.split('\n')) {
+      if (raw.startsWith('# ') || raw.trim().startsWith('<!--')) continue;
+      if (raw.trim() === '---') { save(); continue; }
+
+      const meta = raw.match(/^([a-z]+):\s*(.+)/i);
+      if (meta && !entry) {
+        const key = meta[1].toLowerCase();
+        data[key] = meta[2].trim();
+        continue;
+      }
+
+      if (raw.startsWith('## ')) {
+        save();
+        entry = { title: raw.slice(3).trim(), description: '' };
+        continue;
+      }
+
+      if (entry) {
+        const metaEntry = raw.match(/^([a-z]+):\s*(.+)/);
+        if (metaEntry) {
+          entry[metaEntry[1]] = metaEntry[2].trim();
+        } else if (raw.trim()) {
+          entry.description += (entry.description ? ' ' : '') + raw.trim();
+        }
+      }
+    }
+    save();
+    return data;
+  }
 
   /**
    * projects.md format (edit that file to add/update projects):
@@ -259,6 +359,56 @@
     return t
       .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
       .replace(/`(.*?)`/g,       '<code>$1</code>');
+  }
+
+  function renderExperience(e) {
+    const company = e.company ? ` · <span class="org">${e.company}</span>` : '';
+    const meta = [e.date, e.location].filter(Boolean).join(' · ');
+    const bulls = e.bullets.length
+      ? `<ul>${e.bullets.map(b => `<li>${md(b)}</li>`).join('')}</ul>`
+      : '';
+    const stack = e.stack ? `<div class="stack">${e.stack}</div>` : '';
+
+    return `<div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">${e.title}${company}</span>
+        <span class="entry-meta">${meta}</span>
+      </div>
+      ${bulls}${stack}
+    </div>`;
+  }
+
+  function renderEducation(e) {
+    const institution = e.institution ? ` · <span class="org">${e.institution}</span>` : '';
+    const meta = [e.date, e.location].filter(Boolean).join(' · ');
+    const bulls = e.bullets.length
+      ? `<ul>${e.bullets.map(b => `<li>${md(b)}</li>`).join('')}</ul>`
+      : '';
+
+    return `<div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">${e.title}${institution}</span>
+        <span class="entry-meta">${meta}</span>
+      </div>
+      ${bulls}
+    </div>`;
+  }
+
+  function renderOpensource(e) {
+    const iframeHtml = e.iframe 
+      ? `<iframe src="${e.iframe}" class="os-iframe" loading="lazy" title="${e.title} repository"></iframe>`
+      : '';
+
+    return `<div class="os-item">
+      <div class="os-item-header">
+        <div>
+          <div class="os-repo">${e.title}</div>
+          <div class="os-desc">${md(e.description)}</div>
+        </div>
+        <span class="merged">${e.status || 'merged'}</span>
+      </div>
+      ${iframeHtml}
+    </div>`;
   }
 
   function renderProject(p) {
@@ -328,6 +478,121 @@
         <p>${md(skill.items)}</p>
       </div>
     `).join('');
+  }
+
+  async function loadProfile() {
+    try {
+      const res = await fetch('data/profile.md');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const profile = parseProfileMd(await res.text());
+
+      if (profile.name) {
+        document.getElementById('profile-name').innerHTML = profile.name.replace(/ /g, '<br>');
+        document.querySelector('#profile-photo img').alt = profile.name;
+      }
+      if (profile.eyebrow) {
+        document.getElementById('profile-eyebrow').textContent = profile.eyebrow;
+      }
+      if (profile.role) {
+        document.getElementById('profile-role').textContent = profile.role;
+      }
+      if (profile.location) {
+        document.getElementById('sidebar-location').textContent = `📍 ${profile.location}`;
+      }
+      if (profile.photo) {
+        document.querySelector('#profile-photo img').src = profile.photo;
+      }
+      if (profile.resume) {
+        const resumeBtn = document.getElementById('resume-btn');
+        resumeBtn.href = profile.resume;
+        const fileName = profile.resume.split('/').pop();
+        resumeBtn.download = fileName;
+      }
+
+      document.title = `${profile.name || 'Portfolio'} — Software Engineer`;
+    } catch (err) {
+      console.error('Could not load profile:', err);
+    }
+  }
+
+  async function loadContact() {
+    const linksEl = document.getElementById('sidebar-links');
+    try {
+      const res = await fetch('data/contact.md');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const contacts = parseContactMd(await res.text());
+
+      linksEl.innerHTML = contacts.map(c => {
+        const isEmail = c.value.includes('@');
+        const isPhone = c.value.startsWith('+') || /^\d/.test(c.value);
+        const isUrl = c.value.startsWith('http');
+
+        let href = c.value;
+        if (isEmail) href = `mailto:${c.value}`;
+        else if (isPhone) href = `tel:${c.value}`;
+
+        const target = isUrl ? ' target="_blank" rel="noopener"' : '';
+        const display = isUrl ? c.label : c.value;
+
+        return `<a href="${href}"${target}>${display}</a>`;
+      }).join('');
+    } catch (err) {
+      linksEl.innerHTML = '<span class="loading-msg" style="font-size:0.75rem;">// Could not load contacts</span>';
+      console.error('Could not load contact:', err);
+    }
+  }
+
+  async function loadExperience() {
+    const el = document.getElementById('experience-list');
+    try {
+      const res = await fetch('data/experience.md');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const entries = parseExperienceMd(await res.text());
+      el.innerHTML = entries.map(renderExperience).join('') || '<p class="loading-msg">No experience found.</p>';
+      initScrollExperience();
+    } catch (err) {
+      el.innerHTML = `<p class="loading-msg">// Could not load experience — ${err.message}</p>`;
+      console.error('Could not load experience:', err);
+    }
+  }
+
+  async function loadEducation() {
+    const el = document.getElementById('education-list');
+    try {
+      const res = await fetch('data/education.md');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const entries = parseEducationMd(await res.text());
+      el.innerHTML = entries.map(renderEducation).join('') || '<p class="loading-msg">No education found.</p>';
+      initScrollExperience();
+    } catch (err) {
+      el.innerHTML = `<p class="loading-msg">// Could not load education — ${err.message}</p>`;
+      console.error('Could not load education:', err);
+    }
+  }
+
+  async function loadOpensource() {
+    const introEl = document.getElementById('os-intro');
+    const listEl = document.getElementById('os-list');
+    const linkWrapper = document.getElementById('os-link-wrapper');
+
+    try {
+      const res = await fetch('data/opensource.md');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = parseOpensourceMd(await res.text());
+
+      introEl.textContent = data.intro || '';
+      listEl.innerHTML = data.entries.map(renderOpensource).join('') || '<p class="loading-msg">No contributions found.</p>';
+
+      if (data.link) {
+        linkWrapper.innerHTML = `<a href="${data.link}" target="_blank" rel="noopener" class="os-link">${data.linkText || 'View all contributions'}</a>`;
+      }
+
+      initScrollExperience();
+    } catch (err) {
+      introEl.textContent = '';
+      listEl.innerHTML = `<p class="loading-msg">// Could not load open source — ${err.message}</p>`;
+      console.error('Could not load opensource:', err);
+    }
   }
 
   async function loadProjects() {
@@ -403,6 +668,11 @@
     window.addEventListener('scroll', scrollProgressHandler, { passive: true });
   }
 
+  loadProfile();
+  loadContact();
+  loadExperience();
+  loadEducation();
+  loadOpensource();
   loadProjects();
   loadSkills();
   initScrollExperience();
