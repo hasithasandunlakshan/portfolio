@@ -355,7 +355,6 @@ p.lede {
 /* ── Entry (experience / project) ────────────────────────────── */
 
 .entry {
-  border-left: 1px solid var(--line);
   padding: 0 0 clamp(2rem, 4vw, 3rem) 1.35rem;
   position: relative;
 }
@@ -364,22 +363,21 @@ p.lede {
 .entry::before {
   content: "";
   position: absolute;
-  left: -4.5px;
-  top: 0.35rem;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 1.5px solid var(--accent);
-  box-shadow: 0 0 0 7px rgba(47, 93, 80, 0.08);
+  left: -0.5rem;
+  top: 0.2rem;
+  width: 18px;
+  height: 18px;
+  background-image: url('images/pin.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transform: translateX(-50%);
 }
 
 .entry-head {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.3rem 1rem;
+  flex-direction: column;
+  gap: 0.25rem;
   margin-bottom: 0.5rem;
 }
 
@@ -397,7 +395,9 @@ p.lede {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
   color: var(--ink-soft);
-  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
 }
 
 .entry ul {
