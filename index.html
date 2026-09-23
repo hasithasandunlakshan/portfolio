@@ -646,7 +646,12 @@
         else if (label.includes('email')) icon = icons.email;
         else if (label.includes('phone')) icon = icons.phone;
 
-        return `<a href="${href}"${target}>${icon}${display}</a>`;
+        const accessibleLabel = isUrl ? c.label : `${c.label}: ${c.value}`;
+        const iconClass = label.includes('github') ? 'social-github' :
+          label.includes('linkedin') ? 'social-linkedin' :
+          label.includes('email') ? 'social-email' : 'social-phone';
+
+        return `<a class="social-link ${iconClass}" href="${href}"${target} aria-label="${accessibleLabel}" title="${accessibleLabel}">${icon}</a>`;
       }).join('');
 
       linksEl.innerHTML = contactHTML;
