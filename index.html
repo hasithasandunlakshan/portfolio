@@ -53,81 +53,98 @@
        ═══════════════════════════════════════════════════════════ -->
   <main class="main">
 
-    <div class="tabs" id="tabs-menu">
-      <button class="tab-btn tab-experience active" data-target="section-experience">Experience</button>
-      <button class="tab-btn" data-target="section-personal">Projects</button>
-      <button class="tab-btn" data-target="section-client">Client Work</button>
-      <button class="tab-btn" data-target="section-os">Open Source</button>
-      <button class="tab-btn" data-target="section-skills">Skills</button>
-      <button class="tab-btn" data-target="section-education">Education</button>
+    <div class="desktop-tabs" aria-label="Portfolio sections">
+      <button class="desktop-tab is-active" type="button" data-target="section-experience">Experience</button>
+      <button class="desktop-tab" type="button" data-target="section-personal">Projects</button>
+      <button class="desktop-tab" type="button" data-target="section-client">Client Work</button>
+      <button class="desktop-tab" type="button" data-target="section-os">Open Source</button>
+      <button class="desktop-tab" type="button" data-target="section-skills">Skills</button>
+      <button class="desktop-tab" type="button" data-target="section-education">Education</button>
     </div>
 
     <!-- ── EXPERIENCE (dynamic — edit data/experience.md) ───── -->
-    <section id="section-experience" class="tab-pane tab-experience-pane active">
-      <div class="section-head">
+    <section id="section-experience" class="accordion-section is-open">
+      <button class="section-head section-toggle" type="button" aria-expanded="true" aria-controls="experience-content">
         <span class="tag">Experience</span>
         <span class="rule"></span>
-      </div>
-      <div id="experience-list">
-        <p class="loading-msg">// loading experience…</p>
+        <span class="section-chevron" aria-hidden="true">+</span>
+      </button>
+      <div class="section-content" id="experience-content">
+        <div id="experience-list">
+          <p class="loading-msg">// loading experience…</p>
+        </div>
       </div>
     </section>
 
     <!-- ── PROJECTS (dynamic — edit data/projects.md) ──────── -->
-    <section id="section-personal" class="tab-pane">
-      <div class="section-head">
+    <section id="section-personal" class="accordion-section">
+      <button class="section-head section-toggle" type="button" aria-expanded="false" aria-controls="personal-content">
         <span class="tag">Projects</span>
         <span class="rule"></span>
-      </div>
-      <div id="personal-projects">
-        <p class="loading-msg">// loading projects…</p>
+        <span class="section-chevron" aria-hidden="true">+</span>
+      </button>
+      <div class="section-content" id="personal-content">
+        <div id="personal-projects">
+          <p class="loading-msg">// loading projects…</p>
+        </div>
       </div>
     </section>
 
     <!-- ── CLIENT WORK (dynamic — edit data/projects.md) ────── -->
-    <section id="section-client" class="tab-pane">
-      <div class="section-head">
+    <section id="section-client" class="accordion-section">
+      <button class="section-head section-toggle" type="button" aria-expanded="false" aria-controls="client-content">
         <span class="tag">Client Work</span>
         <span class="rule"></span>
-      </div>
-      <div id="client-projects">
-        <p class="loading-msg">// loading…</p>
+        <span class="section-chevron" aria-hidden="true">+</span>
+      </button>
+      <div class="section-content" id="client-content">
+        <div id="client-projects">
+          <p class="loading-msg">// loading…</p>
+        </div>
       </div>
     </section>
 
     <!-- ── OPEN SOURCE (dynamic — edit data/opensource.md) ──── -->
-    <section id="section-os" class="tab-pane">
-      <div class="section-head">
+    <section id="section-os" class="accordion-section">
+      <button class="section-head section-toggle" type="button" aria-expanded="false" aria-controls="os-content">
         <span class="tag">Open Source</span>
         <span class="rule"></span>
+        <span class="section-chevron" aria-hidden="true">+</span>
+      </button>
+      <div class="section-content" id="os-content">
+        <p id="os-intro" class="lede">// loading…</p>
+        <div id="os-list" class="os-list">
+          <p class="loading-msg">// loading open source contributions…</p>
+        </div>
+        <div id="os-link-wrapper"></div>
       </div>
-      <p id="os-intro" class="lede" style="margin-bottom:1.6rem;">// loading…</p>
-      <div id="os-list" class="os-list">
-        <p class="loading-msg">// loading open source contributions…</p>
-      </div>
-      <div id="os-link-wrapper" style="margin-top:1.2rem;"></div>
-      <div id="os-showcase-iframe"></div>
     </section>
 
     <!-- ── SKILLS (dynamic — edit data/skills.md) ───────────── -->
-    <section id="section-skills" class="tab-pane">
-      <div class="section-head">
+    <section id="section-skills" class="accordion-section">
+      <button class="section-head section-toggle" type="button" aria-expanded="false" aria-controls="skills-content">
         <span class="tag">Skills</span>
         <span class="rule"></span>
-      </div>
-      <div id="skills-grid" class="skills-grid">
-        <p class="loading-msg">// loading skills…</p>
+        <span class="section-chevron" aria-hidden="true">+</span>
+      </button>
+      <div class="section-content" id="skills-content">
+        <div id="skills-grid" class="skills-grid">
+          <p class="loading-msg">// loading skills…</p>
+        </div>
       </div>
     </section>
 
     <!-- ── EDUCATION (dynamic — edit data/education.md) ──────── -->
-    <section id="section-education" class="tab-pane">
-      <div class="section-head">
+    <section id="section-education" class="accordion-section">
+      <button class="section-head section-toggle" type="button" aria-expanded="false" aria-controls="education-content">
         <span class="tag">Education</span>
         <span class="rule"></span>
-      </div>
-      <div id="education-list">
-        <p class="loading-msg">// loading education…</p>
+        <span class="section-chevron" aria-hidden="true">+</span>
+      </button>
+      <div class="section-content" id="education-content">
+        <div id="education-list">
+          <p class="loading-msg">// loading education…</p>
+        </div>
       </div>
     </section>
 
@@ -144,9 +161,10 @@
      Project loader and Tabs logic
      ════════════════════════════════════════════════════════════ -->
 <script>
-  // --- Tabs Logic ---
-  const tabBtns = document.querySelectorAll('.tab-btn');
-  const tabPanes = document.querySelectorAll('.tab-pane');
+  // --- Collapsible section cards ---
+  const sectionToggles = document.querySelectorAll('.section-toggle');
+  const desktopTabs = document.querySelectorAll('.desktop-tab');
+  const accordionSections = document.querySelectorAll('.accordion-section');
   const sidebar = document.querySelector('.sidebar');
   const sidebarToggle = document.getElementById('sidebar-toggle');
 
@@ -157,20 +175,26 @@
     sidebarToggle.querySelector('span').textContent = isCollapsed ? '+' : '-';
   });
 
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      // Remove active from all
-      tabBtns.forEach(b => b.classList.remove('active'));
-      tabPanes.forEach(p => p.classList.remove('active'));
+  sectionToggles.forEach(toggle => {
+    toggle.addEventListener('click', () => {
+      const section = toggle.closest('.accordion-section');
+      const isOpen = section.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.querySelector('.section-chevron').textContent = isOpen ? '−' : '+';
+    });
+  });
 
-      // Add active to clicked
-      btn.classList.add('active');
-      const targetId = btn.getAttribute('data-target');
-      document.getElementById(targetId).classList.add('active');
-      
+  desktopTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      desktopTabs.forEach(item => item.classList.remove('is-active'));
+      accordionSections.forEach(section => section.classList.remove('desktop-active'));
+      tab.classList.add('is-active');
+      document.getElementById(tab.dataset.target).classList.add('desktop-active');
       window.setTimeout(initScrollExperience, 40);
     });
   });
+
+  document.getElementById('section-experience').classList.add('desktop-active');
 
   /**
    * Parse profile.md
@@ -610,7 +634,6 @@
     const introEl = document.getElementById('os-intro');
     const listEl = document.getElementById('os-list');
     const linkWrapper = document.getElementById('os-link-wrapper');
-    const showcaseIframeWrapper = document.getElementById('os-showcase-iframe');
 
     try {
       const res = await fetch('data/opensource.md');
@@ -624,9 +647,6 @@
         linkWrapper.innerHTML = `<a href="${data.link}" target="_blank" rel="noopener" class="os-link">${data.linkText || 'View all contributions'}</a>`;
       }
 
-      if (data.showcaseiframe) {
-        showcaseIframeWrapper.innerHTML = `<iframe src="${data.showcaseiframe}" class="os-showcase-iframe" loading="lazy" title="Open Source Contributions Showcase"></iframe>`;
-      }
 
       initScrollExperience();
     } catch (err) {
