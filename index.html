@@ -49,7 +49,7 @@
   </aside>
 
   <!-- ═══════════════════════════════════════════════════════════
-       RIGHT MAIN — experience, projects, open source, education
+      RIGHT MAIN — experience, projects, education
        ═══════════════════════════════════════════════════════════ -->
   <main class="main">
 
@@ -112,7 +112,6 @@
         <span class="section-chevron" aria-hidden="true">+</span>
       </button>
       <div class="section-content" id="os-content">
-        <p id="os-intro" class="lede">// loading…</p>
         <div id="os-list" class="os-list">
           <p class="loading-msg">// loading open source contributions…</p>
         </div>
@@ -303,48 +302,6 @@
   }
 
   /**
-   * Parse opensource.md
-   */
-  function parseOpensourceMd(text) {
-    const data = { intro: '', link: '', linkText: '', entries: [] };
-    let entry = null;
-
-    function save() {
-      if (entry && entry.title) data.entries.push(entry);
-      entry = null;
-    }
-
-    for (const raw of text.split('\n')) {
-      if (raw.startsWith('# ') || raw.trim().startsWith('<!--')) continue;
-      if (raw.trim() === '---') { save(); continue; }
-
-      const meta = raw.match(/^([a-z]+):\s*(.+)/i);
-      if (meta && !entry) {
-        const key = meta[1].toLowerCase();
-        data[key] = meta[2].trim();
-        continue;
-      }
-
-      if (raw.startsWith('## ')) {
-        save();
-        entry = { title: raw.slice(3).trim(), description: '' };
-        continue;
-      }
-
-      if (entry) {
-        const metaEntry = raw.match(/^([a-z]+):\s*(.+)/);
-        if (metaEntry) {
-          entry[metaEntry[1]] = metaEntry[2].trim();
-        } else if (raw.trim()) {
-          entry.description += (entry.description ? ' ' : '') + raw.trim();
-        }
-      }
-    }
-    save();
-    return data;
-  }
-
-  /**
    * projects.md format (edit that file to add/update projects):
    */
 
@@ -387,6 +344,37 @@
     }
     save();
     return { personal, client };
+  }
+
+  function parseOpensourceMd(text) {
+    const data = { link: '', linkText: '', entries: [] };
+    let entry = null;
+
+    function save() {
+      if (entry && entry.title) data.entries.push(entry);
+      entry = null;
+    }
+
+    for (const raw of text.split('\n')) {
+      if (raw.startsWith('# ') || raw.trim().startsWith('<!--')) continue;
+      if (raw.trim() === '---') { save(); continue; }
+      const topMeta = raw.match(/^([a-z]+):\s*(.+)/i);
+      if (topMeta && !entry) {
+        data[topMeta[1].toLowerCase()] = topMeta[2].trim();
+        continue;
+      }
+      if (raw.startsWith('## ')) {
+        save();
+        entry = { title: raw.slice(3).trim(), description: '', status: 'merged' };
+        continue;
+      }
+      if (!entry || !raw.trim()) continue;
+      const meta = raw.match(/^([a-z]+):\s*(.+)/i);
+      if (meta) entry[meta[1].toLowerCase()] = meta[2].trim();
+      else entry.description += (entry.description ? ' ' : '') + raw.trim();
+    }
+    save();
+    return data;
   }
 
   // Inline markdown: **bold** and `code`
@@ -437,16 +425,6 @@
     </div>`;
   }
 
-  function renderOpensource(e) {
-    return `<div class="os-item">
-      <div>
-        <div class="os-repo">${e.title}</div>
-        <div class="os-desc">${md(e.description)}</div>
-      </div>
-      <span class="merged">${e.status || 'merged'}</span>
-    </div>`;
-  }
-
   function renderProject(p) {
     const label   = p.date || p.status || '';
     const imgHtml = p.image
@@ -469,6 +447,16 @@
         <span class="entry-meta">${label}</span>
       </div>
       ${imgHtml}${desc}${bulls}${stack}${linkHtml}
+    </div>`;
+  }
+
+  function renderOpensource(entry) {
+    return `<div class="os-item">
+      <div>
+        <div class="os-repo">${entry.title}</div>
+        <div class="os-desc">${md(entry.description)}</div>
+      </div>
+      <span class="merged">${entry.status}</span>
     </div>`;
   }
 
@@ -630,32 +618,6 @@
     }
   }
 
-  async function loadOpensource() {
-    const introEl = document.getElementById('os-intro');
-    const listEl = document.getElementById('os-list');
-    const linkWrapper = document.getElementById('os-link-wrapper');
-
-    try {
-      const res = await fetch('data/opensource.md');
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = parseOpensourceMd(await res.text());
-
-      introEl.textContent = data.intro || '';
-      listEl.innerHTML = data.entries.map(renderOpensource).join('') || '<p class="loading-msg">No contributions found.</p>';
-
-      if (data.link) {
-        linkWrapper.innerHTML = `<a href="${data.link}" target="_blank" rel="noopener" class="os-link">${data.linkText || 'View all contributions'}</a>`;
-      }
-
-
-      initScrollExperience();
-    } catch (err) {
-      introEl.textContent = '';
-      listEl.innerHTML = `<p class="loading-msg">// Could not load open source — ${err.message}</p>`;
-      console.error('Could not load opensource:', err);
-    }
-  }
-
   async function loadProjects() {
     const pEl = document.getElementById('personal-projects');
     const cEl = document.getElementById('client-projects');
@@ -673,6 +635,24 @@
       </p>`;
       cEl.innerHTML = '';
       initScrollExperience();
+    }
+  }
+
+  async function loadOpensource() {
+    const listEl = document.getElementById('os-list');
+    const linkWrapper = document.getElementById('os-link-wrapper');
+    try {
+      const res = await fetch('data/opensource.md');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = parseOpensourceMd(await res.text());
+      listEl.innerHTML = data.entries.map(renderOpensource).join('') || '<p class="loading-msg">No contributions found.</p>';
+      if (data.link) {
+        linkWrapper.innerHTML = `<a href="${data.link}" target="_blank" rel="noopener" class="os-link">${data.linkText || 'View all contributions'}</a>`;
+      }
+      initScrollExperience();
+    } catch (err) {
+      listEl.innerHTML = `<p class="loading-msg">// Could not load open source — ${err.message}</p>`;
+      console.error('Could not load open source:', err);
     }
   }
 
@@ -697,7 +677,7 @@
   let revealObserver;
 
   function initScrollExperience() {
-    const revealItems = document.querySelectorAll('.section-head, .entry, .os-item, .skill-card, .lede');
+    const revealItems = document.querySelectorAll('.section-head, .entry, .skill-card, .lede');
 
     revealObserver?.disconnect();
     revealItems.forEach((item, index) => {
@@ -719,8 +699,8 @@
   loadContact();
   loadExperience();
   loadEducation();
-  loadOpensource();
   loadProjects();
+  loadOpensource();
   loadSkills();
   initScrollExperience();
 </script>

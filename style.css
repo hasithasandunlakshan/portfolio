@@ -558,6 +558,10 @@ section:not(.accordion-section):first-child { margin-top: 0; }
   margin-bottom: 2.4rem;
 }
 
+.accordion-section .section-toggle {
+  margin-bottom: 0;
+}
+
 .section-head .tag {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
@@ -679,12 +683,10 @@ p.lede {
   margin: 0.25rem 0 0.6rem;
 }
 
-/* ── Open source list ────────────────────────────────────────── */
-
-.os-list { 
-  display: flex; 
-  flex-direction: column; 
-  gap: 0.65rem;
+.os-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .os-item {
@@ -692,38 +694,48 @@ p.lede {
   justify-content: space-between;
   align-items: flex-start;
   gap: 1rem;
-  padding: 1rem 0;
+  padding: 0.5rem 0;
 }
+
 .os-item:first-child { padding-top: 0; }
-.os-item:last-child { border-bottom: none; padding-bottom: 0; }
 
 .os-repo {
+  color: var(--accent);
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.82rem;
-  color: var(--accent);
 }
 
-.os-desc { color: var(--ink-soft); font-size: 0.92rem; }
-
-.os-intro:empty,
-#os-link-wrapper:empty {
-  display: none;
-}
-
-#os-link-wrapper:not(:empty) {
-  margin-top: 0.75rem;
+.os-desc {
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.45;
 }
 
 .merged {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.65rem;
-  color: var(--accent);
+  flex-shrink: 0;
+  height: fit-content;
+  padding: 1px 6px;
   border: 1px solid var(--accent);
   border-radius: 2px;
-  padding: 1px 6px;
+  color: var(--accent);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
   white-space: nowrap;
-  height: fit-content;
 }
+
+.os-link {
+  display: block;
+  width: fit-content;
+  margin-top: 0.2rem;
+  color: var(--accent);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.os-link::after { content: " →"; }
+.os-link:hover { text-decoration: underline; }
 
 /* ── Loading state ───────────────────────────────────────────── */
 
@@ -735,17 +747,6 @@ p.lede {
 }
 
 /* ── OS link ─────────────────────────────────────────────────── */
-
-.os-link {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.78rem;
-  color: var(--accent);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.15s;
-}
-.os-link::after { content: " →"; }
-.os-link:hover { border-color: var(--accent); }
 
 /* ── Footer ──────────────────────────────────────────────────── */
 
@@ -991,12 +992,17 @@ code {
     font-size: 0.72rem;
   }
 
+  .os-item {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
   .os-repo {
     font-size: 0.78rem;
   }
 
   .os-desc {
-    font-size: 0.88rem;
+    font-size: 0.82rem;
   }
 
   .skills-grid {
@@ -1115,16 +1121,6 @@ code {
   .entry-img {
     margin: 1rem -0.5rem 0.85rem;
     border-radius: 10px;
-  }
-
-  .os-item {
-    flex-direction: column;
-    gap: 0.5rem;
-    padding-bottom: 1.2rem;
-  }
-
-  .merged {
-    font-size: 0.62rem;
   }
 
   footer {
