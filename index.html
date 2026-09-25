@@ -7,7 +7,7 @@
   <meta name="description" content="Software Engineer and CS undergraduate at University of Moratuwa. Backend systems, full-stack web apps, and open-source contributor.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -35,9 +35,18 @@
         <span class="loading-msg" style="font-size:0.75rem;">// loading contacts…</span>
       </nav>
 
-      <a id="resume-btn" class="resume-btn" href="#" download>
-        Download Resume
-      </a>
+      <div class="resume-wrapper">
+        <div class="sketchy-note">
+          <span>Hire me!</span>
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 30,5 Q 15,10 10,35" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M 3,25 Q 10,38 10,35 Q 17,30 20,24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <a id="resume-btn" class="resume-btn" href="#" download>
+          Download Resume
+        </a>
+      </div>
 
       <div id="sidebar-skills" class="sidebar-skills">
         <p class="loading-msg">// loading skills…</p>
@@ -65,7 +74,7 @@
     <!-- ── EXPERIENCE (dynamic — edit data/experience.md) ───── -->
     <section id="section-experience" class="accordion-section is-open">
       <button class="section-head section-toggle" type="button" aria-expanded="true" aria-controls="experience-content">
-        <span class="tag">Experience</span>
+        <span class="tag">💼 Experience</span>
         <span class="rule"></span>
         <span class="section-chevron" aria-hidden="true">+</span>
       </button>
@@ -79,7 +88,7 @@
     <!-- ── PROJECTS (dynamic — edit data/projects.md) ──────── -->
     <section id="section-personal" class="accordion-section">
       <button class="section-head section-toggle" type="button" aria-expanded="false" aria-controls="personal-content">
-        <span class="tag">Projects</span>
+        <span class="tag">🚀 Projects</span>
         <span class="rule"></span>
         <span class="section-chevron" aria-hidden="true">+</span>
       </button>
@@ -93,7 +102,7 @@
     <!-- ── CLIENT WORK (dynamic — edit data/projects.md) ────── -->
     <section id="section-client" class="accordion-section">
       <button class="section-head section-toggle" type="button" aria-expanded="false" aria-controls="client-content">
-        <span class="tag">Client Work</span>
+        <span class="tag">🤝 Client Work</span>
         <span class="rule"></span>
         <span class="section-chevron" aria-hidden="true">+</span>
       </button>
@@ -107,7 +116,7 @@
     <!-- ── OPEN SOURCE (dynamic — edit data/opensource.md) ──── -->
     <section id="section-os" class="accordion-section">
       <button class="section-head section-toggle" type="button" aria-expanded="false" aria-controls="os-content">
-        <span class="tag">Open Source</span>
+        <span class="tag">🌍 Open Source</span>
         <span class="rule"></span>
         <span class="section-chevron" aria-hidden="true">+</span>
       </button>
@@ -122,7 +131,7 @@
     <!-- ── SKILLS (dynamic — edit data/skills.md) ───────────── -->
     <section id="section-skills" class="accordion-section">
       <button class="section-head section-toggle" type="button" aria-expanded="false" aria-controls="skills-content">
-        <span class="tag">Skills</span>
+        <span class="tag">⚡️ Skills</span>
         <span class="rule"></span>
         <span class="section-chevron" aria-hidden="true">+</span>
       </button>
@@ -136,7 +145,7 @@
     <!-- ── EDUCATION (dynamic — edit data/education.md) ──────── -->
     <section id="section-education" class="accordion-section">
       <button class="section-head section-toggle" type="button" aria-expanded="false" aria-controls="education-content">
-        <span class="tag">Education</span>
+        <span class="tag">🎓 Education</span>
         <span class="rule"></span>
         <span class="section-chevron" aria-hidden="true">+</span>
       </button>
@@ -152,7 +161,7 @@
 
 <!-- ── FOOTER ─────────────────────────────────────────────────── -->
 <footer>
-  <span>Moratuwa, Sri Lanka</span>
+  <span>Built with ❤️</span>
   <span>Last updated August 2026</span>
 </footer>
 
@@ -579,7 +588,13 @@
           label.includes('linkedin') ? 'social-linkedin' :
           label.includes('email') ? 'social-email' : 'social-phone';
 
-        return `<a class="social-link ${iconClass}" href="${href}"${target} aria-label="${accessibleLabel}" title="${accessibleLabel}">${icon}</a>`;
+        let onClickStr = '';
+        if (isEmail || isPhone) {
+          const val = c.value.replace(/'/g, "\\'");
+          onClickStr = ` onclick="navigator.clipboard.writeText('${val}'); const btn = this; const old = btn.innerHTML; btn.innerHTML = '<span style=\\'font-size:0.55rem;font-family:var(--font-mono, monospace);\\'>Copied</span>'; setTimeout(() => btn.innerHTML = old, 1500); event.preventDefault();"`;
+        }
+
+        return `<a class="social-link ${iconClass}" href="${href}"${target} aria-label="${accessibleLabel}" title="${accessibleLabel} (Click to copy)"${onClickStr}>${icon}</a>`;
       }).join('');
 
       linksEl.innerHTML = contactHTML;

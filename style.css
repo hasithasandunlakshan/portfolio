@@ -5,15 +5,15 @@
    ============================================================ */
 
 :root {
-  --bg:       #ffffff;
-  --paper:    #ffffff;
-  --ink:      #18211d;
-  --ink-soft: #69716b;
-  --accent:   #176b57;
-  --accent-2: #c48636;
-  --line:     #dedfd9;
-  --line-strong: #c9ccc4;
-  --shadow:   0 24px 70px rgba(23, 32, 27, 0.08);
+  --bg:       #F9F6F0;
+  --paper:    #F9F6F0;
+  --ink:      #1A1A1A;
+  --ink-soft: #555555;
+  --accent:   #000000;
+  --accent-2: #333333;
+  --line:     #E5E2DB;
+  --line-strong: #D1CFC8;
+  --shadow:   0 24px 70px rgba(0, 0, 0, 0.06);
   --sidebar-w: clamp(270px, 27vw, 330px);
 }
 
@@ -23,12 +23,12 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.8rem;
   overflow-x: hidden;
-  background: #ffffff;
+  background: var(--bg);
 }
 
 body {
   margin: 0;
-  background: #ffffff;
+  background: var(--bg);
   color: var(--ink);
   font-family: 'Inter', -apple-system, sans-serif;
   font-size: 16px;
@@ -68,8 +68,8 @@ body {
   height: auto;
   overflow: visible;
   min-width: 0;
-  background: #ffffff;
-  border: 1px solid #e4e7e3;
+  background: var(--bg);
+  border: 1px solid var(--line);
   border-radius: 28px;
   box-shadow: 0 18px 45px rgba(24, 33, 29, 0.1);
   text-align: center;
@@ -96,7 +96,7 @@ body {
   padding: 0;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--bg);
   color: var(--ink-soft);
   font-family: 'IBM Plex Mono', monospace;
   font-size: 1rem;
@@ -108,7 +108,7 @@ body {
 .sidebar-toggle:hover {
   color: var(--accent);
   border-color: var(--accent);
-  background: #f5f7f4;
+  background: var(--line);
 }
 
 .sidebar.is-collapsed {
@@ -159,9 +159,9 @@ body {
   margin: 0 auto 2.4rem;
   border-radius: 50%;
   overflow: hidden;
-  border: 4px solid #24b957;
-  background: #f5f7f4;
-  box-shadow: 0 0 0 2px #ffffff, 0 10px 24px rgba(24, 33, 29, 0.12);
+  border: 4px solid var(--ink);
+  background: var(--line);
+  box-shadow: 0 0 0 2px var(--bg), 0 10px 24px rgba(24, 33, 29, 0.12);
   transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease, transform 0.25s ease;
 }
 
@@ -221,7 +221,7 @@ h1 {
   height: 2.45rem;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--bg);
   transition: color 0.2s, border-color 0.2s, transform 0.2s, background 0.2s;
   display: flex;
   align-items: center;
@@ -229,7 +229,7 @@ h1 {
 }
 .sidebar-links a:hover {
   border-color: currentColor;
-  background: #f5f7f4;
+  background: var(--line);
   transform: translateY(-3px);
 }
 
@@ -250,10 +250,36 @@ h1 {
 }
 
 /* Resume download button */
+.resume-wrapper {
+  position: relative;
+  margin: 3.5rem 0 0;
+}
+.sketchy-note {
+  position: absolute;
+  top: -45px;
+  right: 10%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: rotate(6deg);
+  pointer-events: none;
+}
+.sketchy-note span {
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  color: var(--ink);
+  line-height: 1;
+}
+.sketchy-note svg {
+  width: 30px;
+  height: 40px;
+  margin-top: -2px;
+}
+
 .resume-btn {
   display: block;
   width: 100%;
-  margin: 1.5rem 0 0;
+  margin: 0;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.82rem;
   text-align: center;
@@ -267,7 +293,7 @@ h1 {
 }
 .resume-btn:hover {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--bg);
   border-color: var(--accent);
   box-shadow: 0 12px 25px rgba(23, 107, 87, 0.2);
   transform: translateY(-2px);
@@ -351,8 +377,8 @@ h1 {
 
 .main {
   padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem) 4rem;
-  background: #ffffff;
-  border: 1px solid #e4e7e3;
+  background: var(--bg);
+  border: 1px solid var(--line);
   border-radius: 28px;
   box-shadow: 0 18px 45px rgba(24, 33, 29, 0.1);
   min-height: 0;
@@ -476,13 +502,13 @@ h1 {
 }
 
 .accordion-section.is-open .section-chevron {
-  color: #ffffff;
+  color: var(--bg);
   background: var(--accent);
   border-color: var(--accent);
 }
 
 .section-toggle:hover .section-chevron {
-  background: #edf7f1;
+  background: var(--line);
   border-color: var(--accent);
   transform: scale(1.08);
 }
@@ -604,9 +630,9 @@ p.lede {
 }
 
 .entry-title {
-  font-family: 'Fraunces', serif;
-  font-weight: 500;
-  font-size: clamp(1.2rem, 1.7vw, 1.48rem);
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1.7vw, 1.35rem);
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
@@ -778,7 +804,7 @@ code {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.86em;
   color: var(--accent);
-  background: rgba(31, 106, 87, 0.08);
+  background: rgba(0, 0, 0, 0.08);
   padding: 0.12em 0.35em;
   border-radius: 2px;
 }
