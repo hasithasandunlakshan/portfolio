@@ -327,11 +327,47 @@ h1 {
 }
 
 .skills-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
+  /* wrapper kept for backwards compat — layout now inside .skills-table */
 }
 
+.skills-table {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.skill-row-item {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule, rgba(0,0,0,0.07));
+}
+
+.skill-row-item.last {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.skill-category {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ink-soft);
+  font-weight: 600;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.skill-values {
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* keep old .skill-card in case sidebar still uses it */
 .skill-card {
   padding-top: 0;
   min-width: 0;
@@ -533,6 +569,12 @@ h1 {
   overflow: hidden;
 }
 
+/* single wrapper inside OS section so grid 0fr collapse clips correctly */
+.os-content-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
 .accordion-section.is-open .section-content {
   grid-template-rows: 1fr;
   opacity: 1;
@@ -579,7 +621,7 @@ section:not(.accordion-section):first-child { margin-top: 0; }
 
 .section-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.8rem;
   margin-bottom: 2.4rem;
 }
@@ -594,6 +636,7 @@ section:not(.accordion-section):first-child { margin-top: 0; }
   letter-spacing: 0.08em;
   color: var(--accent);
   text-transform: uppercase;
+  line-height: 1;
 }
 
 .section-head .rule {
@@ -1241,9 +1284,20 @@ code {
     font-size: 0.82rem;
   }
 
-  .skills-grid {
-    grid-template-columns: 1fr;
-    gap: 0.9rem;
+  .skills-grid { /* no-op on mobile */ }
+
+  .skill-row-item {
+    grid-template-columns: 110px 1fr;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+  }
+
+  .skill-category {
+    font-size: 0.68rem;
+  }
+
+  .skill-values {
+    font-size: 0.88rem;
   }
 
   .skill-card {

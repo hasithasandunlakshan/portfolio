@@ -16,4 +16,4 @@ PostgreSQL, MySQL, MongoDB, Supabase, Firebase
 Docker, GitHub Actions, AWS, DigitalOcean, Terraform, GHCR
 
 ## Tools
-Git, Stripe, Twilio, Octokit
+Git, Stripe, Twilio
