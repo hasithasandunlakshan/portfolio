@@ -41,9 +41,9 @@ body {
 /* ── Layout ─────────────────────────────────────────────────── */
 
 .layout {
-  max-width: 1240px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 clamp(1.3rem, 4vw, 3rem);
+  padding: 0 clamp(1.25rem, 3vw, 2.5rem);
   display: grid;
   grid-template-columns: var(--sidebar-w) 1fr;
   gap: 0 clamp(1.5rem, 3vw, 2.5rem);
@@ -56,6 +56,8 @@ body {
 @media (min-width: 901px) {
   .layout {
     padding-top: 2rem;
+    height: calc(100vh - 2rem);
+    align-items: stretch;
   }
 }
 
@@ -150,6 +152,8 @@ body {
   .sidebar {
     width: 100%;
     margin-left: 0;
+    height: 100%;
+    overflow: visible;
   }
 }
 
@@ -420,6 +424,26 @@ h1 {
   min-height: 0;
   min-width: 0;
   animation: panelEnter 0.75s cubic-bezier(.2,.8,.2,1) 80ms both;
+}
+
+@media (min-width: 901px) {
+  .main {
+    height: 100%;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .main::-webkit-scrollbar { display: none; }
+
+  .desktop-tabs {
+    position: sticky;
+    top: calc(-1 * clamp(2rem, 4vw, 3rem));
+    z-index: 3;
+    justify-content: flex-end;
+    margin-top: calc(-1 * clamp(2rem, 4vw, 3rem));
+    padding-top: clamp(2rem, 4vw, 3rem);
+    background: var(--bg);
+  }
 }
 
 .desktop-tabs {
