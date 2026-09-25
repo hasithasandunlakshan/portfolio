@@ -378,7 +378,7 @@
         continue;
       }
       if (!entry || !raw.trim()) continue;
-      const meta = raw.match(/^([a-z]+):\s*(.+)/i);
+      const meta = raw.match(/^([a-zA-Z]+):\s*(.+)/i);
       if (meta) entry[meta[1].toLowerCase()] = meta[2].trim();
       else entry.description += (entry.description ? ' ' : '') + raw.trim();
     }
@@ -393,24 +393,75 @@
       .replace(/`(.*?)`/g,       '<code>$1</code>');
   }
 
-  function renderExperience(e) {
-    const company = e.company ? ` - <span class="org">${e.company}</span>` : '';
-    const bulls = e.bullets.length
-      ? `<ul>${e.bullets.map(b => `<li>${md(b)}</li>`).join('')}</ul>`
-      : '';
-    const stack = e.stack ? `<div class="stack">${e.stack}</div>` : '';
+  function groupExperienceEntries(entries) {
+    const grouped = [];
+    entries.forEach(e => {
+      if (grouped.length > 0 && grouped[grouped.length - 1].company === e.company && e.company) {
+        grouped[grouped.length - 1].roles.push(e);
+      } else {
+        grouped.push({
+          company: e.company,
+          logo: e.logo || '',
+          location: e.location || '',
+          roles: [e]
+        });
+      }
+    });
+    return grouped;
+  }
 
-    const metaParts = [];
-    if (e.date) metaParts.push(e.date);
-    if (e.location) metaParts.push(e.location);
-    const metaHtml = metaParts.join(' - ');
+  function renderExperience(group) {
+    const logoHtml = group.logo ? `<img src="${group.logo}" class="company-logo" alt="${group.company}">` : '<div class="company-logo-placeholder"></div>';
+    
+    if (group.roles.length === 1) {
+      const role = group.roles[0];
+      const bulls = role.bullets.length ? `<ul>${role.bullets.map(b => `<li>${md(b)}</li>`).join('')}</ul>` : '';
+      const stack = role.stack ? `<div class="stack">${role.stack}</div>` : '';
+      return `<div class="company-group single-role">
+        <div class="company-header">
+          ${logoHtml}
+          <div class="company-header-text">
+            <span class="role-title">${role.title}</span>
+            <span class="company-name">${group.company}</span>
+            <div class="role-meta">${role.date || ''} · ${group.location || ''}</div>
+          </div>
+        </div>
+        <div class="role-content">
+          ${bulls}${stack}
+        </div>
+      </div>`;
+    }
 
-    return `<div class="entry">
-      <div class="entry-head">
-        <span class="entry-title">${e.title}${company}</span>
-        <div class="entry-meta">${metaHtml}</div>
+    // Multiple roles
+    const rolesHtml = group.roles.map((role, i) => {
+      const bulls = role.bullets.length ? `<ul>${role.bullets.map(b => `<li>${md(b)}</li>`).join('')}</ul>` : '';
+      const stack = role.stack ? `<div class="stack">${role.stack}</div>` : '';
+      const hasLine = i < group.roles.length - 1;
+      return `<div class="role-item">
+        <div class="role-timeline">
+          <div class="timeline-dot"></div>
+          ${hasLine ? '<div class="timeline-line"></div>' : ''}
+        </div>
+        <div class="role-content">
+          <div class="role-title">${role.title}</div>
+          ${role.type ? `<div class="role-meta" style="color: var(--ink); margin-bottom: 2px;">${role.type}</div>` : ''}
+          <div class="role-meta">${role.date || ''}</div>
+          ${bulls}${stack}
+        </div>
+      </div>`;
+    }).join('');
+
+    return `<div class="company-group multi-role">
+      <div class="company-header">
+        ${logoHtml}
+        <div class="company-header-text">
+          <span class="company-name">${group.company}</span>
+          <div class="company-meta">${group.location || ''}</div>
+        </div>
       </div>
-      ${bulls}${stack}
+      <div class="roles-list">
+        ${rolesHtml}
+      </div>
     </div>`;
   }
 
@@ -420,6 +471,8 @@
       ? `<ul>${e.bullets.map(b => `<li>${md(b)}</li>`).join('')}</ul>`
       : '';
 
+    const logoHtml = e.logo ? `<img src="${e.logo}" class="entry-logo" alt="${e.institution || e.title}">` : '';
+
     const metaParts = [];
     if (e.date) metaParts.push(e.date);
     if (e.location) metaParts.push(e.location);
@@ -427,8 +480,11 @@
 
     return `<div class="entry">
       <div class="entry-head">
-        <span class="entry-title">${e.title}${institution}</span>
-        <div class="entry-meta">${metaHtml}</div>
+        ${logoHtml}
+        <div class="entry-head-text">
+          <span class="entry-title">${e.title}${institution}</span>
+          <div class="entry-meta">${metaHtml}</div>
+        </div>
       </div>
       ${bulls}
     </div>`;
@@ -460,12 +516,21 @@
   }
 
   function renderOpensource(entry) {
+    const logoHtml = entry.logo
+      ? `<img src="${entry.logo}" class="os-logo" alt="${entry.title}" onerror="this.style.display='none'">`
+      : `<div class="os-logo-placeholder">${entry.title.charAt(0).toUpperCase()}</div>`;
+    const repoName = entry.repo
+      ? `<a href="${entry.repo}" target="_blank" rel="noopener" class="os-repo">${entry.title}</a>`
+      : `<span class="os-repo">${entry.title}</span>`;
     return `<div class="os-item">
-      <div>
-        <div class="os-repo">${entry.title}</div>
+      <div class="os-logo-wrap">${logoHtml}</div>
+      <div class="os-body">
+        <div class="os-header">
+          ${repoName}
+          <span class="merged">${entry.status}</span>
+        </div>
         <div class="os-desc">${md(entry.description)}</div>
       </div>
-      <span class="merged">${entry.status}</span>
     </div>`;
   }
 
@@ -608,10 +673,11 @@
   async function loadExperience() {
     const el = document.getElementById('experience-list');
     try {
-      const res = await fetch('data/experience.md');
+      const res = await fetch('data/experience.md?v=' + Date.now());
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const entries = parseExperienceMd(await res.text());
-      el.innerHTML = entries.map(renderExperience).join('') || '<p class="loading-msg">No experience found.</p>';
+      const grouped = groupExperienceEntries(entries);
+      el.innerHTML = grouped.map(renderExperience).join('') || '<p class="loading-msg">No experience found.</p>';
       initScrollExperience();
     } catch (err) {
       el.innerHTML = `<p class="loading-msg">// Could not load experience — ${err.message}</p>`;

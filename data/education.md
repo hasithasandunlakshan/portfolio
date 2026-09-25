@@ -15,6 +15,7 @@
 institution: University of Moratuwa
 date: Mar 2023 – Present
 location: Moratuwa, Sri Lanka
+logo: images/UOM.png
 
 - Faculty of Engineering · Moratuwa, Sri Lanka
 
