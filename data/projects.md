@@ -15,11 +15,14 @@
   Bold text in bullets: **bold text**
 -->
 
-## Agenda — Multi-tenant Booking & Subscription SaaS
+## Agenda.Online.it
+role: Full-stack Engineer
 date: Jan 2026 – Jun 2026
 stack: Next.js · Supabase · Stripe · Twilio · TypeScript
-link: https://agenda-online.it/
-image: images/projects/agenda.png
+link: https://www.agenda-online.it/
+image: images/projects/agenda-online.png
+
+A multi-tenant booking and subscription platform for service businesses.
 
 - Built a **bitmask-based scheduling engine** representing 24-hour availability windows as binary sequences, reducing slot-conflict checks to constant time.
 - Designed a Supabase/PostgreSQL schema with **Row Level Security** for data isolation between business accounts.
@@ -28,6 +31,7 @@ image: images/projects/agenda.png
 ---
 
 ## Edelivery.lk — Delivery Logistics Platform
+role: Full-stack Engineer
 date: Jan 2026 – Mar 2026
 stack: NestJS · Next.js · PostgreSQL · Docker · GHCR · DigitalOcean · GitHub Actions
 link: https://edelivery.lk
@@ -41,10 +45,11 @@ image: images/projects/edelivery.png
 ---
 
 ## MSRA — Medical Exam Prep Platform
+role: Full-stack Engineer
 date: Apr 2025 – May 2025
 stack: Next.js · MongoDB · TypeScript · Tailwind CSS
 link: https://www.acemsra.com/
-image: images/projects/msra.png
+image: images/projects/msra_0.png
 
 - Built a web application for MSRA exam preparation with user registration, quiz purchase, attempts review, and question commenting.
 - Designed the database and implemented **secure authentication** and role-based authorization.
@@ -52,7 +57,9 @@ image: images/projects/msra.png
 ---
 
 ## HostPilot — Short-term Rental Booking SaaS
+role: Full-stack Engineer
 status: In progress
+image: images/projects/project-placeholder.svg
 stack: Next.js 15 · Supabase · Stripe · TypeScript
 
 - Multi-tenant SaaS platform that pre-builds direct booking websites for short-term rental hosts, so they can take bookings without paying OTA commission.
@@ -62,9 +69,12 @@ stack: Next.js 15 · Supabase · Stripe · TypeScript
 ---
 
 ## opensource-showcase — npm v0.1.7
+role: Open-source Maintainer
 date: Jan 2026 – Current
 stack: Node.js (ESM) · Octokit · Inquirer.js · Chalk · Ora · Conf
 repo: https://github.com/hasithasandunlakshan/opensource-showcase
+npm: https://www.npmjs.com/package/opensource-showcase
+image: images/projects/opensource-showcase.png
 
 - CLI tool that scans a GitHub account's merged pull requests and generates a structured `contributions.json` plus a static profile page.
 - Published to npm; built on the **GitHub API via Octokit** with an interactive setup flow.
@@ -72,7 +82,9 @@ repo: https://github.com/hasithasandunlakshan/opensource-showcase
 ---
 
 ## Single-Vendor E-Commerce Platform
+role: Backend Engineer
 date: Jun 2024 – Nov 2024
+image: images/projects/Ecommerce.png
 stack: Next.js · MySQL · Tailwind CSS
 repo: https://github.com/hasithasandunlakshan/DATABASE_PROJECT_SEMESTER3-SINGLE_VENDOR_ECOMMERCE-PLATFORM
 
@@ -90,6 +102,7 @@ repo: https://github.com/hasithasandunlakshan/DATABASE_PROJECT_SEMESTER3-SINGLE_
 -->
 
 ## Shilpa Education
+role: Full-stack Engineer
 stack: Next.js · Tailwind CSS
 link: https://shilpa.org/
 image: images/projects/shilpa.png
@@ -103,6 +116,7 @@ An adaptive online learning platform designed for individual learning styles. Fe
 ---
 
 ## Celestia — Event Management System
+role: Full-stack Engineer
 stack: Next.js · Stripe · PostgreSQL
 link: https://celestia25.vercel.app/
 image: images/projects/celestia.png

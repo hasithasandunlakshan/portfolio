@@ -67,7 +67,6 @@
     <div class="desktop-tabs" aria-label="Portfolio sections">
       <button class="desktop-tab is-active" type="button" data-target="section-experience">Experience</button>
       <button class="desktop-tab" type="button" data-target="section-personal">Projects</button>
-      <button class="desktop-tab" type="button" data-target="section-client">Client Work</button>
       <button class="desktop-tab" type="button" data-target="section-os">Open Source</button>
       <button class="desktop-tab" type="button" data-target="section-skills">Skills</button>
       <button class="desktop-tab" type="button" data-target="section-education">Education</button>
@@ -97,20 +96,6 @@
       <div class="section-content" id="personal-content">
         <div id="personal-projects">
           <p class="loading-msg">// loading projects…</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── CLIENT WORK (dynamic — edit data/projects.md) ────── -->
-    <section id="section-client" class="accordion-section">
-      <button class="section-head section-toggle" type="button" aria-expanded="false" aria-controls="client-content">
-        <span class="tag">🤝 Client Work</span>
-        <span class="rule"></span>
-        <span class="section-chevron" aria-hidden="true">+</span>
-      </button>
-      <div class="section-content" id="client-content">
-        <div id="client-projects">
-          <p class="loading-msg">// loading…</p>
         </div>
       </div>
     </section>
@@ -326,6 +311,7 @@
 
     function save() {
       if (proj && proj.title) {
+        proj.kind = section === 'client' ? 'Client work' : 'Personal project';
         (section === 'client' ? client : personal).push(proj);
       }
       proj = null;
@@ -494,29 +480,34 @@
     </div>`;
   }
 
-  function renderProject(p) {
+  function renderProject(p, index) {
     const label   = p.date || p.status || '';
+    const initials = p.title.replace(/[^A-Za-z0-9 ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(word => word[0]).join('').toUpperCase();
+    const imageSrc = p.image ? `${p.image}?v=20260926` : '';
     const imgHtml = p.image
-      ? `<div class="entry-img"><img src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.closest('.entry-img').remove()"></div>`
-      : '';
-    const desc  = p.description ? `<p class="entry-desc">${md(p.description)}</p>` : '';
-    const bulls = p.bullets.length
-      ? `<ul>${p.bullets.map(b => `<li>${md(b)}</li>`).join('')}</ul>`
-      : '';
-    const stack = p.stack ? `<div class="stack">${p.stack}</div>` : '';
+      ? `<div class="entry-img"><img src="${imageSrc}" alt="${p.title}" onerror="this.onerror=null; this.src='images/projects/project-placeholder.svg?v=20260926'"></div>`
+      : `<div class="project-mark"><img src="images/projects/project-placeholder.svg" alt=""><span aria-hidden="true">${initials}</span></div>`;
+    const summary = p.description || p.bullets[0] || '';
+    let actions = '';
+    if (p.link) actions += `<a class="action-live" href="${p.link}" target="_blank" rel="noopener">Live site <span aria-hidden="true">↗</span></a>`;
+    if (p.repo || p.github) actions += `<a class="action-github" href="${p.repo || p.github}" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>`;
+    if (p.blog) actions += `<a class="action-blog" href="${p.blog}" target="_blank" rel="noopener">Blog <span aria-hidden="true">↗</span></a>`;
+    if (p.npm) {
+      const packageName = p.npm.split('/').filter(Boolean).pop();
+      actions += `<a class="action-npm" href="${p.npm}" target="_blank" rel="noopener"><img src="https://img.shields.io/npm/v/${packageName}?label=npm" alt="npm package version"></a>`;
+    }
+    if (p.details) actions += `<a class="action-case-study" href="${p.details}">Case study <span aria-hidden="true">↗</span></a>`;
 
-    let links = '';
-    if (p.link) links += `<a href="${p.link}" target="_blank" rel="noopener">View live</a>`;
-    if (p.repo) links += `<a href="${p.repo}" target="_blank" rel="noopener">View repo</a>`;
-    const linkHtml = links ? `<div class="project-link">${links}</div>` : '';
-
-    return `<div class="entry">
-      <div class="entry-head">
-        <span class="entry-title">${p.title}</span>
-        <span class="entry-meta">${label}</span>
+    return `<article class="entry project-card">
+      ${imgHtml}
+      <div class="project-card-body">
+        <p class="project-card-kind">${p.kind || 'Project'}</p>
+        <p class="project-card-role">${p.role || 'Software Engineer'}${label ? ` · ${label}` : ''}</p>
+        <h3 class="entry-title">${p.title}</h3>
+        <p class="entry-desc">${md(summary)}</p>
+        ${actions ? `<div class="project-card-actions">${actions}</div>` : ''}
       </div>
-      ${imgHtml}${desc}${bulls}${stack}${linkHtml}
-    </div>`;
+    </article>`;
   }
 
   function renderOpensource(entry) {
@@ -708,20 +699,18 @@
 
   async function loadProjects() {
     const pEl = document.getElementById('personal-projects');
-    const cEl = document.getElementById('client-projects');
     try {
       const res = await fetch('data/projects.md');
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const { personal, client } = parseProjectsMd(await res.text());
-      pEl.innerHTML = personal.map(renderProject).join('') || '<p class="loading-msg">No projects found.</p>';
-      cEl.innerHTML = client.map(renderProject).join('')   || '<p class="loading-msg">No client projects found.</p>';
+      const projects = [...personal, ...client];
+      pEl.innerHTML = projects.map(renderProject).join('') || '<p class="loading-msg">No projects found.</p>';
       initScrollExperience();
     } catch (err) {
       pEl.innerHTML = `<p class="loading-msg">
         // Could not load projects — ${err.message}<br>
         Run: <code>python3 -m http.server 3000</code> then open http://localhost:3000
       </p>`;
-      cEl.innerHTML = '';
       initScrollExperience();
     }
   }

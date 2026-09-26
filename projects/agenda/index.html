@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda — Case Study</title>
+  <meta name="description" content="Agenda multi-tenant booking and subscription SaaS case study.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <main class="project-page" id="project-page">
+    <a class="project-back" href="../../index.html">← Back to projects</a>
+    <p class="loading-msg">// loading project…</p>
+  </main>
+  <script>
+    const page = document.getElementById('project-page');
+
+    function parseProject(text) {
+      const data = { bullets: [], links: [] };
+      let section = '';
+      for (const raw of text.split('\n')) {
+        const line = raw.trim();
+        if (!line) continue;
+        if (line.startsWith('# ')) data.title = line.slice(2).trim();
+        else if (line.startsWith('## ')) section = line.slice(3).trim().toLowerCase();
+        else if (line.startsWith('- ')) data[section === 'links' ? 'links' : 'bullets'].push(line.slice(2).trim());
+        else if (line.includes(': ') && !section) {
+          const splitAt = line.indexOf(': ');
+          data[line.slice(0, splitAt)] = line.slice(splitAt + 2).trim();
+        } else if (section === 'overview') data.description = `${data.description || ''} ${line}`.trim();
+      }
+      return data;
+    }
+
+    fetch('project.md')
+      .then(response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.text();
+      })
+      .then(text => {
+        const project = parseProject(text);
+        document.title = `${project.title} — Case Study`;
+        page.innerHTML = `
+          <a class="project-back" href="../../index.html">← Back to projects</a>
+          <header class="project-hero">
+            <p class="eyebrow">// case study</p>
+            <h1>${project.title}</h1>
+            <p class="project-lede">${project.description || ''}</p>
+            <div class="project-meta"><span>${project.stack || ''}</span><span>${project.date || ''}</span></div>
+          </header>
+          <div class="project-detail-grid">
+            <section class="project-detail">
+              <h2>What I built</h2>
+              <ul>${project.bullets.map(item => `<li>${item}</li>`).join('')}</ul>
+            </section>
+            <aside class="project-detail project-detail-links">
+              <h2>Links</h2>
+              ${project.links.map(link => `<a href="${link.split(' | ')[1] || link}" target="_blank" rel="noopener">${link.split(' | ')[0]}</a>`).join('')}
+            </aside>
+          </div>`;
+      })
+      .catch(error => { page.innerHTML += `<p class="loading-msg">// Could not load project — ${error.message}</p>`; });
+  </script>
+</body>
+</html>

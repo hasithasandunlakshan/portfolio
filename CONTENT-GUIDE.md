@@ -88,7 +88,9 @@ date: Jan 2024 – Jun 2024
 stack: Next.js · TypeScript · PostgreSQL
 link: https://project.com
 repo: https://github.com/user/repo
+blog: https://blog.example.com/project-name
 image: images/projects/project.png
+details: projects/project-name/
 
 - Built **feature one** with important details
 - Implemented **feature two**
