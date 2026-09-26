@@ -520,8 +520,9 @@
   }
 
   function renderOpensource(entry) {
+    const logoClass = entry.title === 'asyncapi/conference-website' ? ' os-logo-conference' : '';
     const logoHtml = entry.logo
-      ? `<img src="${entry.logo}" class="os-logo" alt="${entry.title}" onerror="this.style.display='none'">`
+      ? `<img src="${entry.logo}" class="os-logo${logoClass}" alt="${entry.title}" onerror="this.style.display='none'">`
       : `<div class="os-logo-placeholder">${entry.title.charAt(0).toUpperCase()}</div>`;
     const repoName = entry.repo
       ? `<a href="${entry.repo}" target="_blank" rel="noopener" class="os-repo">${entry.title}</a>`

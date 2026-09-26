@@ -18,20 +18,56 @@ showcaseIframe: https://hasithasandunlakshan.github.io/.opensource/
 
 ---
 
-## supabase/supabase
+## asyncapi/website
 status: merged
-logo: images/supabase-logo-icon.svg
-repo: https://github.com/supabase/supabase
+logo: images/asyncApilogo.jpeg
+repo: https://github.com/asyncapi/website/pull/5513
 
-Refactored a Modal component to a Dialog component; fixed a bug in the MCP integration.
+PR #5513 · Refactored OpenAPI comparison diagrams around reusable comparison components and improved their dark-mode interaction states across 11 files.
 
 ---
 
 ## asyncapi/website
 status: merged
 logo: images/asyncApilogo.jpeg
-repo: https://github.com/asyncapi/website
+repo: https://github.com/asyncapi/website/pull/5589
 
-Fixed dark-mode CSS issues; fixed a build script bug (slugify regex mismatch, SonarCloud duplication) with a minimal-diff constraint; contributed tooling documentation.
+PR #5589 · Built the reusable ConnectCard system and responsive Connect page for AsyncAPI, including safe external-link handling, theme support, and Cypress coverage across 14 files.
+
+---
+
+## asyncapi/conference-website
+status: merged
+logo: images/asyncapi-conference-logo.png
+repo: https://github.com/asyncapi/conference-website/pull/1006
+
+PR #1006 · Implemented a viewport-aware useSectionTracker hook with IntersectionObserver and hashchange support, then integrated active navigation states across desktop and mobile layouts.
+
+---
+
+## asyncapi/website
+status: merged
+logo: images/asyncApilogo.jpeg
+repo: https://github.com/asyncapi/website/pull/5530
+
+PR #5530 · Fixed broken documentation table-of-contents links by normalizing Markdown headings before fallback slug generation, with expanded test coverage.
+
+---
+
+## supabase/supabase
+status: merged
+logo: images/supabase-logo-icon.svg
+repo: https://github.com/supabase/supabase/pull/46374
+
+PR #46374 · Migrated the Auth policy editor from deprecated Modal primitives to the shared Dialog system across four files while preserving the existing review and save flow.
+
+---
+
+## supabase/supabase
+status: merged
+logo: images/supabase-logo-icon.svg
+repo: https://github.com/supabase/supabase/pull/46025
+
+PR #46025 · Fixed a cobe Globe memory leak and resize distortion by replacing global listeners with ResizeObserver-based lifecycle management and dynamic rendering dimensions.
 
 ---
