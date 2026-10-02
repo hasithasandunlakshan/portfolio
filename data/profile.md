@@ -4,7 +4,7 @@
 Hasitha Sandun Lakshan
 
 ## Role
-CSE undergraduate at University of Moratuwa. I build full-stack web apps, backend systems, and cloud-native solutions.
+Computer Science undergraduate with hands-on experience in system design, backend engineering, cloud infrastructure, CI/CD, and deployment automation across cloud and on-premises environments.
 
 ## Location
 Moratuwa, Sri Lanka
@@ -13,4 +13,4 @@ Moratuwa, Sri Lanka
 images/me.jpeg
 
 ## Resume
-Hasitha Sandun_Resume.pdf
+Devops_CV.pdf

@@ -895,6 +895,20 @@ p.lede {
 .entry .project-link a:hover { border-color: var(--accent); }
 .entry .project-link a::after { content: " →"; }
 
+.role-link {
+  display: inline-block;
+  margin-top: 0.7rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s;
+  overflow-wrap: anywhere;
+}
+.role-link:hover { border-color: var(--accent); }
+.role-link::after { content: " →"; }
+
 /* ── Project cards ──────────────────────────────────────────── */
 
 #personal-projects,

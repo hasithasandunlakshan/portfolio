@@ -407,6 +407,7 @@
       const role = group.roles[0];
       const bulls = role.bullets.length ? `<ul>${role.bullets.map(b => `<li>${md(b)}</li>`).join('')}</ul>` : '';
       const stack = role.stack ? `<div class="stack">${role.stack}</div>` : '';
+      const link = role.link ? `<a class="role-link" href="${role.link}" target="_blank" rel="noopener">Service letter</a>` : '';
       return `<div class="company-group single-role">
         <div class="company-header">
           ${logoHtml}
@@ -417,7 +418,7 @@
           </div>
         </div>
         <div class="role-content">
-          ${bulls}${stack}
+          ${bulls}${stack}${link}
         </div>
       </div>`;
     }
@@ -426,6 +427,7 @@
     const rolesHtml = group.roles.map((role, i) => {
       const bulls = role.bullets.length ? `<ul>${role.bullets.map(b => `<li>${md(b)}</li>`).join('')}</ul>` : '';
       const stack = role.stack ? `<div class="stack">${role.stack}</div>` : '';
+      const link = role.link ? `<a class="role-link" href="${role.link}" target="_blank" rel="noopener">Service letter</a>` : '';
       const hasLine = i < group.roles.length - 1;
       return `<div class="role-item">
         <div class="role-timeline">
@@ -436,7 +438,7 @@
           <div class="role-title">${role.title}</div>
           ${role.type ? `<div class="role-meta" style="color: var(--ink); margin-bottom: 2px;">${role.type}</div>` : ''}
           <div class="role-meta">${role.date || ''}</div>
-          ${bulls}${stack}
+          ${bulls}${stack}${link}
         </div>
       </div>`;
     }).join('');

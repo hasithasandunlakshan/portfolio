@@ -4,7 +4,7 @@
 https://github.com/hasithasandunlakshan
 
 ## LinkedIn
-https://www.linkedin.com/in/hasitha-sandun
+www.linkedin.com/in/hasitha-sandun-lakshan-69b0562a0
 
 ## Email
 hasiofficial2002@gmail.com
