@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" type="image/jpeg" href="images/favicon.jpg">
   <link rel="apple-touch-icon" href="images/favicon.jpg">
+  <link rel="stylesheet" href="vendor/lenis/lenis.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -46,8 +47,13 @@
             <path d="M 3,25 Q 10,38 10,35 Q 17,30 20,24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
           </svg>
         </div>
-        <a id="resume-btn" class="resume-btn" href="#" download>
-          Download Resume
+        <a id="resume-btn" class="resume-btn" href="#" download aria-label="Download Hasitha’s résumé as a PDF">
+          <span class="resume-card-action">
+            <svg class="resume-download-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4"/>
+            </svg>
+            Download Resume
+          </span>
         </a>
       </div>
 
@@ -159,6 +165,7 @@
 <!-- ═══════════════════════════════════════════════════════════════
      Project loader and Tabs logic
      ════════════════════════════════════════════════════════════ -->
+<script src="vendor/lenis/lenis.min.js"></script>
 <script>
   // --- Collapsible section cards ---
   const sectionToggles = document.querySelectorAll('.section-toggle');
@@ -203,6 +210,58 @@
   panelStage.className = 'panel-stage';
   tabBar.after(panelStage);
   accordionSections.forEach(section => panelStage.append(section));
+  const mainPanel = document.querySelector('.main');
+  const mainContent = document.createElement('div');
+  mainContent.className = 'main-content';
+  mainContent.append(...mainPanel.childNodes);
+  mainPanel.append(mainContent);
+  const desktopViewport = window.matchMedia('(min-width: 901px)');
+  let smoothScroll;
+  let pageScroll;
+  function syncPanelHeight() {
+    mainPanel.style.setProperty('--profile-panel-height', `${sidebar.getBoundingClientRect().height}px`);
+    smoothScroll?.resize();
+  }
+  new ResizeObserver(syncPanelHeight).observe(sidebar);
+  syncPanelHeight();
+  function configureSmoothScroll() {
+    smoothScroll?.destroy();
+    pageScroll?.destroy();
+    smoothScroll = undefined;
+    pageScroll = undefined;
+    if (reducedMotion.matches || typeof Lenis === 'undefined') return;
+    smoothScroll = new Lenis({
+      wrapper: desktopViewport.matches ? mainPanel : window,
+      content: desktopViewport.matches ? mainContent : document.documentElement,
+      eventsTarget: desktopViewport.matches ? mainPanel : window,
+      autoRaf: true,
+      lerp: 0.06,
+      smoothWheel: true,
+      syncTouch: false,
+      anchors: true,
+      prevent: node => node === tabBar
+    });
+    if (desktopViewport.matches) {
+      pageScroll = new Lenis({
+        autoRaf: true,
+        lerp: 0.06,
+        smoothWheel: true,
+        syncTouch: false,
+        // Only gestures inside the right panel belong to its scroll instance.
+        prevent: node => node === mainPanel
+      });
+    }
+  }
+  desktopViewport.addEventListener('change', configureSmoothScroll);
+  reducedMotion.addEventListener('change', configureSmoothScroll);
+  configureSmoothScroll();
+  window.addEventListener('pagehide', () => {
+    smoothScroll?.destroy();
+    pageScroll?.destroy();
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) configureSmoothScroll();
+  });
   let panelAnimations = [];
   let tabRequest = 0;
   desktopTabs.forEach(tab => {
@@ -226,7 +285,12 @@
       });
       positionTabIndicator();
       next.classList.add('desktop-active');
-      document.querySelector('.main').scrollTop = 0;
+      if (smoothScroll) {
+        smoothScroll.resize();
+        smoothScroll.scrollTo(desktopViewport.matches ? 0 : window.scrollY, { immediate: true });
+      } else if (desktopViewport.matches) {
+        mainPanel.scrollTop = 0;
+      }
       next.inert = false;
       if (reducedMotion.matches) return;
       const timing = { duration: 440, easing: 'cubic-bezier(.22,.68,0,1.01)' };
@@ -249,6 +313,7 @@
         if (previous) previous.inert = false;
         panelAnimations.forEach(animation => animation.cancel());
         panelAnimations = [];
+        smoothScroll?.resize();
       });
     });
   });
@@ -815,8 +880,8 @@
     }
   }
 
-  // Content stays visible during native scrolling and panel transitions.
-  function initScrollExperience() {}
+  // Refresh scroll bounds as asynchronous portfolio content arrives.
+  function initScrollExperience() { smoothScroll?.resize(); }
 
   loadProfile();
   loadContact();
