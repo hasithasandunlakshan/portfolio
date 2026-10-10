@@ -7,7 +7,7 @@ https://github.com/hasithasandunlakshan
 www.linkedin.com/in/hasitha-sandun-lakshan-69b0562a0
 
 ## Email
-hasiofficial2002@gmail.com
+hasitha.22@cse.mrt.ac.lk
 
 ## Phone
 +940707704556

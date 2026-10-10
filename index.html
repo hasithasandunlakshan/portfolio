@@ -31,6 +31,7 @@
     <div class="sidebar-body">
       <p id="profile-eyebrow" class="eyebrow">// loading…</p>
       <h1 id="profile-name">Loading…</h1>
+      <div class="profile-details"><div class="profile-details-inner">
       <p id="profile-role" class="role">// loading profile…</p>
 
       <nav id="sidebar-links" class="sidebar-links" aria-label="Contact links">
@@ -39,7 +40,7 @@
 
       <div class="resume-wrapper">
         <div class="sketchy-note">
-          <span>Hire me!</span>
+          <span>My experience, on paper</span>
           <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M 30,5 Q 15,10 10,35" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
             <path d="M 3,25 Q 10,38 10,35 Q 17,30 20,24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -55,6 +56,7 @@
       </div>
 
       <p id="sidebar-location" class="sidebar-location">📍 Loading…</p>
+      </div></div>
     </div>
 
   </aside>
@@ -169,7 +171,8 @@
     const isCollapsed = sidebar.classList.toggle('is-collapsed');
     sidebarToggle.setAttribute('aria-expanded', String(!isCollapsed));
     sidebarToggle.setAttribute('aria-label', isCollapsed ? 'Expand profile card' : 'Minimize profile card');
-    sidebarToggle.querySelector('span').textContent = isCollapsed ? '+' : '-';
+    sidebarToggle.querySelector('span').textContent = isCollapsed ? '+' : '−';
+    document.querySelector('.profile-details').inert = isCollapsed;
   });
 
   sectionToggles.forEach(toggle => {
@@ -178,16 +181,75 @@
       const isOpen = section.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', String(isOpen));
       toggle.querySelector('.section-chevron').textContent = isOpen ? '−' : '+';
+      section.querySelectorAll('.reveal').forEach(item => item.classList.add('is-visible'));
     });
   });
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const tabBar = document.querySelector('.desktop-tabs');
+  const tabIndicator = document.createElement('span');
+  tabIndicator.className = 'tab-indicator';
+  tabIndicator.setAttribute('aria-hidden', 'true');
+  tabBar.append(tabIndicator);
+  function positionTabIndicator() {
+    const activeTab = tabBar.querySelector('.is-active');
+    if (!activeTab || !activeTab.offsetWidth) return;
+    tabIndicator.style.transform = `translateX(${activeTab.offsetLeft}px) scaleX(${activeTab.offsetWidth})`;
+  }
+  positionTabIndicator();
+  new ResizeObserver(positionTabIndicator).observe(tabBar);
+  document.fonts.ready.then(positionTabIndicator);
+  const panelStage = document.createElement('div');
+  panelStage.className = 'panel-stage';
+  tabBar.after(panelStage);
+  accordionSections.forEach(section => panelStage.append(section));
+  let panelAnimations = [];
+  let tabRequest = 0;
   desktopTabs.forEach(tab => {
     tab.addEventListener('click', () => {
-      desktopTabs.forEach(item => item.classList.remove('is-active'));
-      accordionSections.forEach(section => section.classList.remove('desktop-active'));
-      tab.classList.add('is-active');
-      document.getElementById(tab.dataset.target).classList.add('desktop-active');
-      window.setTimeout(initScrollExperience, 40);
+      if (tab.classList.contains('is-active')) return;
+      const request = ++tabRequest;
+      const previous = panelStage.querySelector('.desktop-active');
+      const style = previous && getComputedStyle(previous);
+      const from = style ? { opacity: style.opacity, transform: style.transform } : null;
+      const next = document.getElementById(tab.dataset.target);
+      const direction = [...accordionSections].indexOf(next) > [...accordionSections].indexOf(previous) ? 1 : -1;
+      panelAnimations.forEach(animation => animation.cancel());
+      panelAnimations = [];
+      accordionSections.forEach(section => {
+        section.classList.remove('desktop-active', 'is-leaving');
+        section.inert = false;
+      });
+      desktopTabs.forEach(item => {
+        item.classList.toggle('is-active', item === tab);
+        item.setAttribute('aria-pressed', String(item === tab));
+      });
+      positionTabIndicator();
+      next.classList.add('desktop-active');
+      document.querySelector('.main').scrollTop = 0;
+      next.inert = false;
+      if (reducedMotion.matches) return;
+      const timing = { duration: 440, easing: 'cubic-bezier(.22,.68,0,1.01)' };
+      if (previous) {
+        previous.classList.add('is-leaving');
+        previous.inert = true;
+        panelAnimations.push(previous.animate([
+          from,
+          { opacity: 0, transform: `translateX(${-direction * 16}px)` }
+        ], { ...timing, fill: 'forwards' }));
+      }
+      next.inert = false;
+      panelAnimations.push(next.animate([
+        { opacity: 0, transform: `translateX(${direction * 16}px)` },
+        { opacity: 1, transform: 'translateX(0)' }
+      ], timing));
+      Promise.all(panelAnimations.map(animation => animation.finished.catch(() => {}))).then(() => {
+        if (request !== tabRequest) return;
+        previous?.classList.remove('is-leaving');
+        if (previous) previous.inert = false;
+        panelAnimations.forEach(animation => animation.cancel());
+        panelAnimations = [];
+      });
     });
   });
 
@@ -753,26 +815,8 @@
     }
   }
 
-  let revealObserver;
-
-  function initScrollExperience() {
-    const revealItems = document.querySelectorAll('.section-head, .entry, .skill-card, .lede');
-
-    revealObserver?.disconnect();
-    revealItems.forEach((item, index) => {
-      item.classList.add('reveal');
-      item.style.setProperty('--reveal-delay', `${Math.min(index * 35, 180)}ms`);
-    });
-
-    revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('is-visible');
-      });
-    }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
-
-    revealItems.forEach(item => revealObserver.observe(item));
-
-  }
+  // Content stays visible during native scrolling and panel transitions.
+  function initScrollExperience() {}
 
   loadProfile();
   loadContact();

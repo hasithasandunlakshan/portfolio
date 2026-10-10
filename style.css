@@ -14,6 +14,7 @@
   --line:     #E5E2DB;
   --line-strong: #D1CFC8;
   --shadow:   0 24px 70px rgba(0, 0, 0, 0.06);
+  --motion-settle: cubic-bezier(.16,1,.3,1);
   --sidebar-w: clamp(270px, 27vw, 330px);
 }
 
@@ -111,41 +112,6 @@ body {
   color: var(--accent);
   border-color: var(--accent);
   background: var(--line);
-}
-
-.sidebar.is-collapsed {
-  padding-top: 1.25rem;
-  padding-bottom: 1.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 1rem;
-  text-align: left;
-}
-
-.sidebar.is-collapsed .sidebar-body {
-  max-height: 1000px;
-  opacity: 1;
-  transform: none;
-  min-width: 0;
-  overflow: visible;
-}
-
-.sidebar.is-collapsed .sidebar-body > *:not(#profile-name) {
-  display: none;
-}
-
-.sidebar.is-collapsed #profile-name {
-  margin: 0;
-  text-align: left;
-  font-size: clamp(1.15rem, 4vw, 1.5rem);
-}
-
-.sidebar.is-collapsed .profile-photo {
-  width: 76px;
-  height: 76px;
-  margin: 0;
-  flex-shrink: 0;
 }
 
 @media (min-width: 901px) {
@@ -256,12 +222,11 @@ h1 {
 /* Resume download button */
 .resume-wrapper {
   position: relative;
-  margin: 3.5rem 0 0;
+  margin: 1.75rem 0 0;
 }
 .sketchy-note {
-  position: absolute;
-  top: -45px;
-  right: 10%;
+  position: relative;
+  margin: 0 0 0.35rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -271,6 +236,7 @@ h1 {
 .sketchy-note span {
   font-family: 'Caveat', cursive;
   font-size: 1.6rem;
+  white-space: nowrap;
   color: var(--ink);
   line-height: 1;
 }
@@ -347,34 +313,6 @@ h1 {
   gap: 1.25rem;
   padding: 0.85rem 0;
   border-bottom: 1px solid var(--rule, rgba(0,0,0,0.07));
-}
-
-.accordion-section.is-open .skill-row-item,
-.accordion-section.is-open .os-item,
-.accordion-section.desktop-active .skill-row-item,
-.accordion-section.desktop-active .os-item {
-  animation: contentReveal 0.45s cubic-bezier(.2,.8,.2,1) both;
-}
-
-.accordion-section .skill-row-item:nth-child(2),
-.accordion-section .os-item:nth-child(2) { animation-delay: 60ms; }
-
-.accordion-section .skill-row-item:nth-child(3),
-.accordion-section .os-item:nth-child(3) { animation-delay: 120ms; }
-
-.accordion-section .skill-row-item:nth-child(4),
-.accordion-section .os-item:nth-child(4) { animation-delay: 180ms; }
-
-.accordion-section .skill-row-item:nth-child(5),
-.accordion-section .os-item:nth-child(5) { animation-delay: 240ms; }
-
-@media (prefers-reduced-motion: reduce) {
-  .accordion-section.is-open .skill-row-item,
-  .accordion-section.is-open .os-item,
-  .accordion-section.desktop-active .skill-row-item,
-  .accordion-section.desktop-active .os-item {
-    animation: none;
-  }
 }
 
 .skill-row-item.last {
@@ -514,7 +452,7 @@ h1 {
 }
 
 .desktop-tab.is-active {
-  border-color: var(--accent);
+  border-color: transparent;
 }
 
 /* ── Sections & Tabs ────────────────────────────────────────── */
@@ -620,7 +558,7 @@ h1 {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
-  transition: grid-template-rows 0.4s ease, opacity 0.25s ease;
+  transition: grid-template-rows 0.44s cubic-bezier(.22,.68,0,1.01), opacity 0.3s ease, padding-bottom 0.44s cubic-bezier(.22,.68,0,1.01);
 }
 
 .section-toggle.section-head {
@@ -652,6 +590,7 @@ h1 {
 
   .accordion-section.desktop-active {
     display: block;
+
   }
 
   .accordion-section .section-toggle {
@@ -668,10 +607,10 @@ h1 {
 
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(10px);
   transition:
-    opacity 0.7s cubic-bezier(.2,.8,.2,1) var(--reveal-delay, 0ms),
-    transform 0.7s cubic-bezier(.2,.8,.2,1) var(--reveal-delay, 0ms);
+    opacity 0.35s cubic-bezier(.2,.8,.2,1) var(--reveal-delay, 0ms),
+    transform 0.35s cubic-bezier(.2,.8,.2,1) var(--reveal-delay, 0ms);
 }
 
 .reveal.is-visible {
@@ -1806,3 +1745,65 @@ code {
     transform: none;
   }
 }
+
+/* Keep each interaction on one animation timeline. Geometry is measured by
+   the profile toggle; competing size transitions would give it stale bounds. */
+@media (max-width: 900px) {
+  .sidebar { transition: box-shadow 0.25s ease; }
+  .profile-photo { transition: transform 0.25s ease; }
+  .sidebar-body { transition: none; }
+  .section-content { overflow: hidden; overflow-anchor: none; }
+  .section-content .reveal { transition: none; }
+}
+
+@media (min-width: 901px) {
+  .accordion-section .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* The indicator tracks selection immediately while the panel settles in. */
+.desktop-tabs { position: relative; }
+@media (min-width: 901px) {
+  .desktop-tabs { position: sticky; }
+}
+.tab-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  pointer-events: none;
+  transition: transform 0.5s var(--motion-settle);
+}
+.desktop-tab { transition: color 0.25s ease, transform 0.4s var(--motion-settle); }
+.desktop-tab:active { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) {
+  .tab-indicator, .desktop-tab { transition: none; }
+}
+
+.profile-details {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows 0.44s cubic-bezier(.22,.68,0,1.01), opacity 0.3s ease;
+}
+.profile-details-inner { min-height: 0; overflow: hidden; }
+.sidebar.is-collapsed .profile-details { grid-template-rows: 0fr; opacity: 0; }
+@media (max-width: 900px) {
+  .sidebar.is-collapsed .profile-photo { width: 116px; height: 116px; }
+}
+@media (max-width: 680px) {
+  .sidebar.is-collapsed .profile-photo { width: 104px; height: 104px; }
+}
+@media (max-width: 480px) {
+  .sidebar.is-collapsed .profile-photo { width: 82px; height: 82px; }
+}
+@media (min-width: 901px) {
+  .panel-stage { display: grid; isolation: isolate; }
+  .panel-stage > .accordion-section { grid-area: 1 / 1; align-self: start; min-width: 0; }
+  .panel-stage > .is-leaving { display: block; pointer-events: none; }
+  .panel-stage > .desktop-active { z-index: 1; }
+  .main { overflow-anchor: none; }
+}
+.reveal { opacity: 1; transform: none; transition: none; }
