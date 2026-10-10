@@ -1848,3 +1848,41 @@ code {
 @media (max-width: 900px) {
   #profile-name { font-size: clamp(1.25rem, 5vw, 1.8rem); }
 }
+
+/* Quiet placeholders reserve space without exposing content-source details. */
+.content-placeholder {
+  height: 5rem;
+  width: 100%;
+  max-width: 32rem;
+  background:
+    linear-gradient(var(--line), var(--line)) 0 0 / 55% 0.75rem no-repeat,
+    linear-gradient(var(--line), var(--line)) 0 1.75rem / 100% 0.55rem no-repeat,
+    linear-gradient(var(--line), var(--line)) 0 3rem / 80% 0.55rem no-repeat;
+  opacity: 0.65;
+}
+.contact-placeholder {
+  display: block;
+  width: 11.6rem;
+  height: 2.45rem;
+  background: radial-gradient(circle closest-side, var(--line) 95%, transparent) left center / 25% 100% repeat-x;
+  opacity: 0.65;
+}
+
+@media (max-width: 680px) {
+  .resume-btn {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    padding: 0.65rem 1.5rem 0.65rem 0.8rem;
+  }
+  .resume-card-action {
+    gap: 0.55rem;
+    font-size: 0.72rem;
+  }
+  .resume-download-icon {
+    width: 28px;
+    height: 28px;
+    padding: 6px;
+    border-radius: 6px;
+  }
+}
