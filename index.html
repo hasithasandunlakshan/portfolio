@@ -230,12 +230,14 @@
     smoothScroll = undefined;
     pageScroll = undefined;
     if (reducedMotion.matches || typeof Lenis === 'undefined') return;
+    // Keep a short weighted glide without making wheel input feel delayed.
+    const scrollLerp = 0.14;
     smoothScroll = new Lenis({
       wrapper: desktopViewport.matches ? mainPanel : window,
       content: desktopViewport.matches ? mainContent : document.documentElement,
       eventsTarget: desktopViewport.matches ? mainPanel : window,
       autoRaf: true,
-      lerp: 0.06,
+      lerp: scrollLerp,
       smoothWheel: true,
       syncTouch: false,
       anchors: true,
@@ -244,7 +246,7 @@
     if (desktopViewport.matches) {
       pageScroll = new Lenis({
         autoRaf: true,
-        lerp: 0.06,
+        lerp: scrollLerp,
         smoothWheel: true,
         syncTouch: false,
         // Only gestures inside the right panel belong to its scroll instance.
