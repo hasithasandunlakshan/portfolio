@@ -39,20 +39,20 @@
         <span class="contact-placeholder" role="status" aria-label="Loading contact links"></span>
       </nav>
 
-      <div class="resume-wrapper">
+      <div class="contact-cta-wrapper">
         <div class="sketchy-note">
-          <span>My experience, on paper</span>
+          <span>Have something in mind?</span>
           <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M 30,5 Q 15,10 10,35" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
             <path d="M 3,25 Q 10,38 10,35 Q 17,30 20,24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
           </svg>
         </div>
-        <a id="resume-btn" class="resume-btn" href="Hasitha_Devops_CV.pdf" download aria-label="Download Hasitha’s résumé as a PDF">
-          <span class="resume-card-action">
-            <svg class="resume-download-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4"/>
+        <a id="contact-cta" class="contact-cta" href="mailto:hasitha.22@cse.mrt.ac.lk" aria-label="Email Hasitha">
+          <span class="contact-cta-action">
+            <svg class="contact-cta-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16v16H4zM4 5l8 7 8-7"/>
             </svg>
-            Download Resume
+            Let’s talk
           </span>
         </a>
       </div>
@@ -729,12 +729,7 @@
       if (profile.photo) {
         document.querySelector('#profile-photo img').src = profile.photo;
       }
-      if (profile.resume) {
-        const resumeBtn = document.getElementById('resume-btn');
-        resumeBtn.href = profile.resume;
-        const fileName = profile.resume.split('/').pop();
-        resumeBtn.download = fileName;
-      }
+
 
       document.title = `${profile.name || 'Portfolio'} — Software Engineer`;
     } catch (err) {
@@ -756,6 +751,10 @@
       const res = await fetch('data/contact.md');
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const contacts = parseContactMd(await res.text());
+      const email = contacts.find(contact => contact.label.toLowerCase().includes('email'));
+      if (email) {
+        document.getElementById('contact-cta').href = `mailto:${email.value.replace(/^mailto:/i, '')}`;
+      }
 
       const contactHTML = contacts.map(c => {
         const isEmail = c.value.includes('@');

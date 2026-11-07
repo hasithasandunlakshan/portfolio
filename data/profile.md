@@ -11,6 +11,3 @@ Moratuwa, Sri Lanka
 
 ## Photo
 images/me.jpeg
-
-## Resume
-Hasitha_Devops_CV.pdf

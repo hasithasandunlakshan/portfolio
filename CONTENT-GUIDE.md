@@ -23,8 +23,6 @@ City, Country
 ## Photo
 images/me.jpeg
 
-## Resume
-filename.pdf
 ```
 
 ### `data/contact.md`
