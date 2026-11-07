@@ -24,7 +24,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.8rem;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--bg);
 }
 
@@ -37,7 +37,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* ── Layout ─────────────────────────────────────────────────── */
@@ -45,7 +45,7 @@ body {
 .layout {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 0 clamp(1.25rem, 3vw, 2.5rem);
+  padding: 0 clamp(1.25rem, 3vw, 2.5rem) 2rem;
   display: grid;
   grid-template-columns: var(--sidebar-w) 1fr;
   gap: 0 clamp(1.5rem, 3vw, 2.5rem);
@@ -374,7 +374,7 @@ h1 {
 .main {
   padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem) 4rem;
   background: var(--bg);
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: 28px;
   box-shadow: 0 0 16px rgba(0, 0, 0, 0.045);
   min-height: 0;
@@ -1414,7 +1414,7 @@ code {
 
 @media (max-width: 680px) {
   .layout {
-    padding: 1rem 1rem 0;
+    padding: 1rem 1rem 2rem;
     max-width: 620px;
   }
 
@@ -1595,7 +1595,7 @@ code {
   }
 
   .layout {
-    padding: 1rem 1.2rem 0;
+    padding: 1rem 1.2rem 2rem;
   }
 
   .sidebar {
@@ -1772,7 +1772,12 @@ code {
 
 /* Fill the available viewport and match the content panel to the profile. */
 @media (min-width: 901px) {
-  .layout { height: auto; min-height: 0; align-items: start; }
+  .layout {
+    height: auto;
+    min-height: 0;
+    align-items: start;
+    padding-bottom: 2rem;
+  }
   .sidebar {
     position: relative;
     top: auto;
