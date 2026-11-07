@@ -236,6 +236,35 @@
       });
     }
   }
+  // Reveal the entire profile before handing wheel gestures to the content panel.
+  window.addEventListener('wheel', event => {
+    if (!desktopViewport.matches || event.ctrlKey || event.metaKey ||
+        Math.abs(event.deltaX) > Math.abs(event.deltaY) || !event.deltaY) return;
+    if (event.target.closest?.('.desktop-tabs')) return;
+    const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1);
+    const pageLimit = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const panelLimit = Math.max(0, mainPanel.scrollHeight - mainPanel.clientHeight);
+    let pageTarget = pageScroll?.targetScroll ?? window.scrollY;
+    let panelTarget = smoothScroll?.targetScroll ?? mainPanel.scrollTop;
+    let remaining = delta;
+    if (delta > 0) {
+      const pageStep = Math.min(remaining, Math.max(0, pageLimit - pageTarget));
+      pageTarget += pageStep;
+      remaining -= pageStep;
+      panelTarget = Math.min(panelLimit, panelTarget + remaining);
+    } else {
+      const panelStep = Math.min(-remaining, panelTarget);
+      panelTarget -= panelStep;
+      remaining += panelStep;
+      pageTarget = Math.max(0, pageTarget + remaining);
+    }
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (pageScroll) pageScroll.scrollTo(pageTarget);
+    else window.scrollTo({ top: pageTarget, behavior: 'instant' });
+    if (smoothScroll) smoothScroll.scrollTo(panelTarget);
+    else mainPanel.scrollTop = panelTarget;
+  }, { capture: true, passive: false });
   desktopViewport.addEventListener('change', configureSmoothScroll);
   reducedMotion.addEventListener('change', configureSmoothScroll);
   configureSmoothScroll();

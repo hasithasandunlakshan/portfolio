@@ -1780,7 +1780,13 @@ code {
     min-height: calc(100vh - 4rem);
     min-height: calc(100dvh - 4rem);
   }
-  .main { height: var(--profile-panel-height, auto); min-height: 0; overflow-y: auto; }
+  .main {
+    position: sticky;
+    top: 1rem;
+    height: min(var(--profile-panel-height, calc(100dvh - 4rem)), calc(100dvh - 4rem));
+    min-height: 0;
+    overflow-y: auto;
+  }
   .desktop-tabs { top: calc(-1 * clamp(2rem, 4vw, 3rem)); }
 }
 #profile-name {
