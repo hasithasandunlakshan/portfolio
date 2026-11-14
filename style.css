@@ -80,7 +80,7 @@ body {
   box-shadow: 0 2px 12px -5px rgba(0, 0, 0, 0.08);
   text-align: center;
   transition: padding 0.25s ease, box-shadow 0.25s ease;
-  animation: panelEnter 0.65s cubic-bezier(.2,.8,.2,1) both;
+  animation: panelEnter 0.48s var(--motion-settle) both;
 }
 
 .sidebar-body {
@@ -354,7 +354,7 @@ h1 {
 @keyframes panelEnter {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -381,7 +381,7 @@ h1 {
   box-shadow: 0 2px 12px -5px rgba(0, 0, 0, 0.08);
   min-height: 0;
   min-width: 0;
-  animation: panelEnter 0.75s cubic-bezier(.2,.8,.2,1) 80ms both;
+  animation: panelEnter 0.52s var(--motion-settle) 40ms both;
 }
 
 .main-content { min-width: 0; }
@@ -1825,4 +1825,46 @@ code {
   height: 2.45rem;
   background: radial-gradient(circle closest-side, var(--line) 95%, transparent) left center / 25% 100% repeat-x;
   opacity: 0.65;
+}
+
+/* Keep the mobile portrait and name together above the profile details. */
+@media (max-width: 900px) {
+  .profile-header {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 3vw, 1.25rem);
+    padding-right: 1.25rem;
+    margin-bottom: 1.25rem;
+    text-align: left;
+  }
+
+  .profile-header .profile-photo {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+
+  .profile-heading { min-width: 0; }
+
+  .profile-heading #profile-name {
+    margin: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: clamp(1.25rem, 4.5vw, 1.8rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+
+}
+
+/* Clip expanding content to the animated box, including during quick toggles. */
+.section-content,
+.profile-details {
+  overflow: hidden;
+  overflow-anchor: none;
+}
+
+@media (min-width: 901px) {
+  .panel-stage { overflow: hidden; }
 }

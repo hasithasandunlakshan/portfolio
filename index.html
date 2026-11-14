@@ -26,13 +26,16 @@
       <span aria-hidden="true">-</span>
     </button>
 
-    <div id="profile-photo" class="profile-photo">
-      <img src="images/me.jpeg" alt="Hasitha Lakshan">
-    </div>
-
     <div class="sidebar-body">
-      <p id="profile-eyebrow" class="eyebrow"></p>
-      <h1 id="profile-name">Hasitha Lakshan</h1>
+      <div class="profile-header">
+        <div id="profile-photo" class="profile-photo">
+          <img src="images/me.jpeg" alt="Hasitha Lakshan">
+        </div>
+        <div class="profile-heading">
+          <p id="profile-eyebrow" class="eyebrow"></p>
+          <h1 id="profile-name">Hasitha Lakshan</h1>
+        </div>
+      </div>
       <div class="profile-details"><div class="profile-details-inner">
       <p id="profile-role" class="role">Computer Science undergraduate with hands-on experience in system design, backend engineering, cloud infrastructure, CI/CD, and deployment automation across cloud and on-premises environments.</p>
 
@@ -156,8 +159,46 @@
   const sidebar = document.querySelector('.sidebar');
   const sidebarToggle = document.getElementById('sidebar-toggle');
 
+  const disclosureAnimations = new WeakMap();
+  const boxMotion = { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' };
+  function animateDisclosure(content, update) {
+    const before = getComputedStyle(content);
+    const start = {
+      height: `${content.getBoundingClientRect().height}px`,
+      opacity: before.opacity,
+      paddingBottom: before.paddingBottom
+    };
+    disclosureAnimations.get(content)?.cancel();
+    content.style.transition = 'none';
+    update();
+    const after = getComputedStyle(content);
+    const end = {
+      height: `${content.getBoundingClientRect().height}px`,
+      opacity: after.opacity,
+      paddingBottom: after.paddingBottom
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      content.style.removeProperty('transition');
+      return;
+    }
+    const animation = content.animate([start, end], {
+      ...boxMotion
+    });
+    disclosureAnimations.set(content, animation);
+    animation.finished.then(() => {
+      if (disclosureAnimations.get(content) !== animation) return;
+      disclosureAnimations.delete(content);
+      content.style.removeProperty('transition');
+      smoothScroll?.resize();
+      pageScroll?.resize();
+    }).catch(() => {});
+  }
+
   sidebarToggle.addEventListener('click', () => {
-    const isCollapsed = sidebar.classList.toggle('is-collapsed');
+    let isCollapsed;
+    animateDisclosure(document.querySelector('.profile-details'), () => {
+      isCollapsed = sidebar.classList.toggle('is-collapsed');
+    });
     sidebarToggle.setAttribute('aria-expanded', String(!isCollapsed));
     sidebarToggle.setAttribute('aria-label', isCollapsed ? 'Expand profile card' : 'Minimize profile card');
     sidebarToggle.querySelector('span').textContent = isCollapsed ? '+' : '−';
@@ -167,7 +208,10 @@
   sectionToggles.forEach(toggle => {
     toggle.addEventListener('click', () => {
       const section = toggle.closest('.accordion-section');
-      const isOpen = section.classList.toggle('is-open');
+      let isOpen;
+      animateDisclosure(section.querySelector('.section-content'), () => {
+        isOpen = section.classList.toggle('is-open');
+      });
       toggle.setAttribute('aria-expanded', String(isOpen));
       toggle.querySelector('.section-chevron').textContent = isOpen ? '−' : '+';
       section.querySelectorAll('.reveal').forEach(item => item.classList.add('is-visible'));
@@ -206,6 +250,7 @@
   }
   new ResizeObserver(syncPanelHeight).observe(sidebar);
   syncPanelHeight();
+  const wheelSpeed = 1.2;
   function configureSmoothScroll() {
     smoothScroll?.destroy();
     pageScroll?.destroy();
@@ -213,7 +258,7 @@
     pageScroll = undefined;
     if (reducedMotion.matches || typeof Lenis === 'undefined') return;
     // Keep a short weighted glide without making wheel input feel delayed.
-    const scrollLerp = 0.14;
+    const scrollLerp = 0.18;
     smoothScroll = new Lenis({
       wrapper: desktopViewport.matches ? mainPanel : window,
       content: desktopViewport.matches ? mainContent : document.documentElement,
@@ -221,6 +266,7 @@
       autoRaf: true,
       lerp: scrollLerp,
       smoothWheel: true,
+      wheelMultiplier: wheelSpeed,
       syncTouch: false,
       anchors: true,
       prevent: node => node === tabBar
@@ -230,6 +276,7 @@
         autoRaf: true,
         lerp: scrollLerp,
         smoothWheel: true,
+      wheelMultiplier: wheelSpeed,
         syncTouch: false,
         // Only gestures inside the right panel belong to its scroll instance.
         prevent: node => node === mainPanel
@@ -246,7 +293,7 @@
     const panelLimit = Math.max(0, mainPanel.scrollHeight - mainPanel.clientHeight);
     let pageTarget = pageScroll?.targetScroll ?? window.scrollY;
     let panelTarget = smoothScroll?.targetScroll ?? mainPanel.scrollTop;
-    let remaining = delta;
+    let remaining = delta * (reducedMotion.matches ? 1 : wheelSpeed);
     if (delta > 0) {
       const pageStep = Math.min(remaining, Math.max(0, pageLimit - pageTarget));
       pageTarget += pageStep;
@@ -288,9 +335,12 @@
       const direction = [...accordionSections].indexOf(next) > [...accordionSections].indexOf(previous) ? 1 : -1;
       panelAnimations.forEach(animation => animation.cancel());
       panelAnimations = [];
-      accordionSections.forEach(section => {
-        section.classList.remove('desktop-active', 'is-leaving');
-        section.inert = false;
+      animateDisclosure(panelStage, () => {
+        accordionSections.forEach(section => {
+          section.classList.remove('desktop-active', 'is-leaving');
+          section.inert = false;
+        });
+        next.classList.add('desktop-active');
       });
       desktopTabs.forEach(item => {
         item.classList.toggle('is-active', item === tab);
@@ -306,7 +356,7 @@
       }
       next.inert = false;
       if (reducedMotion.matches) return;
-      const timing = { duration: 440, easing: 'cubic-bezier(.22,.68,0,1.01)' };
+      const timing = boxMotion;
       if (previous) {
         previous.classList.add('is-leaving');
         previous.inert = true;
@@ -893,7 +943,27 @@
   }
 
   // Refresh scroll bounds as asynchronous portfolio content arrives.
-  function initScrollExperience() { smoothScroll?.resize(); }
+  const observedEntries = new WeakSet();
+  const entryObserver = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      entryObserver.unobserve(target);
+      if (reducedMotion.matches) return;
+      target.animate([
+        { opacity: 0, transform: 'translateY(6px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ], { duration: 320, easing: 'cubic-bezier(.16,1,.3,1)' });
+    });
+  }, { threshold: 0.05 });
+  function initScrollExperience() {
+    smoothScroll?.resize();
+    pageScroll?.resize();
+    document.querySelectorAll('.entry, .os-item, .skill-card').forEach(entry => {
+      if (observedEntries.has(entry)) return;
+      observedEntries.add(entry);
+      entryObserver.observe(entry);
+    });
+  }
 
   loadProfile();
   loadContact();
