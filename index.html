@@ -672,34 +672,72 @@
     </div>`;
   }
 
-  function renderProject(p, index) {
-    const label   = p.date || p.status || '';
-    const initials = p.title.replace(/[^A-Za-z0-9 ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(word => word[0]).join('').toUpperCase();
-    const imageSrc = p.image ? `${p.image}?v=20260926` : '';
-    const imgHtml = p.image
-      ? `<div class="entry-img"><img src="${imageSrc}" alt="${p.title}" onerror="this.onerror=null; this.src='images/projects/project-placeholder.svg?v=20260926'"></div>`
-      : `<div class="project-mark"><img src="images/projects/project-placeholder.svg" alt=""><span aria-hidden="true">${initials}</span></div>`;
-    const summary = p.description || p.bullets[0] || '';
-    let actions = '';
-    if (p.link) actions += `<a class="action-live" href="${p.link}" target="_blank" rel="noopener">Live site <span aria-hidden="true">↗</span></a>`;
-    if (p.repo || p.github) actions += `<a class="action-github" href="${p.repo || p.github}" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>`;
-    if (p.blog) actions += `<a class="action-blog" href="${p.blog}" target="_blank" rel="noopener">Blog <span aria-hidden="true">↗</span></a>`;
-    if (p.npm) {
-      const packageName = p.npm.split('/').filter(Boolean).pop();
-      actions += `<a class="action-npm" href="${p.npm}" target="_blank" rel="noopener"><img src="https://img.shields.io/npm/v/${packageName}?label=npm" alt="npm package version"></a>`;
-    }
-    if (p.details) actions += `<a class="action-case-study" href="${p.details}">Case study <span aria-hidden="true">↗</span></a>`;
+  function projectSlug(p) {
+    return p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
 
-    return `<article class="entry project-card">
-      ${imgHtml}
-      <div class="project-card-body">
-        <p class="project-card-kind">${p.kind || 'Project'}</p>
-        <p class="project-card-role">${p.role || 'Software Engineer'}${label ? ` · ${label}` : ''}</p>
-        <h3 class="entry-title">${p.title}</h3>
-        <p class="entry-desc">${md(summary)}</p>
-        ${actions ? `<div class="project-card-actions">${actions}</div>` : ''}
+  function projectUrl(value) {
+    const text = (value || '').trim();
+    const link = text.match(/^\[[^\]]*\]\(([^)]+)\)$/);
+    return link ? link[1] : text;
+  }
+
+  function renderTechBadge(tech) {
+    let category = 'tool';
+    if (/^(TypeScript|JavaScript|Python|Java|Go|Rust|SQL|HTML|CSS)(?:$|\s)/i.test(tech)) category = 'language';
+    else if (/^(Next\.js|NestJS|React|Express|Node\.js|Tailwind|BullMQ)/i.test(tech)) category = 'framework';
+    else if (/^(PostgreSQL|MySQL|MongoDB|Supabase|Redis|MinIO|Cloudflare R2)/i.test(tech)) category = 'data';
+    else if (/^(AWS|ECR|EC2|Docker|Terraform|Ansible|GitHub Actions|GitLab|GHCR|DigitalOcean|Vercel|Ubuntu|HAProxy|Prometheus|Grafana)/i.test(tech)) category = 'infrastructure';
+    const labels = { language: 'Language', framework: 'Framework or runtime', data: 'Database or storage', infrastructure: 'Infrastructure or operations', tool: 'Tool or integration' };
+    return `<li class="tech-${category}" title="${labels[category]}">${tech}</li>`;
+  }
+
+  function renderProjectStack(stack) {
+    const technologies = (stack || '').split('·').map(tech => tech.trim()).filter(Boolean);
+    if (!technologies.length) return '';
+    return `<ul class="project-stack" aria-label="Technologies">${technologies.map(renderTechBadge).join('')}</ul>`;
+  }
+
+  function renderProject(p, index) {
+    const summary = p.summary || p.description || (p.bullets[0] || '').replace(/\*\*|`/g, '');
+    const hasImage = p.image && !p.image.includes('project-placeholder.svg');
+    const [title, ...subtitleParts] = p.title.split(' — ');
+    const subtitle = subtitleParts.join(' — ');
+    return `<article class="project-row${hasImage ? ' has-preview' : ''}" aria-labelledby="project-title-${index}">
+      <span class="project-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+      <div class="project-row-body">
+        <h3 id="project-title-${index}">${title}${subtitle ? `<span class="project-subtitle"> — ${subtitle}</span>` : ''}</h3>
+        ${p.date || p.status ? `<p class="project-date">${p.date || p.status}</p>` : ''}
+        <p class="project-summary">${summary}</p>
+        ${renderProjectStack(p.stack)}
+      </div>
+      ${hasImage ? `<span class="project-preview"><img class="project-thumbnail" src="${p.image}" alt="" loading="lazy" width="272" height="180" onerror="this.parentElement.hidden=true; this.closest('.project-row').classList.remove('has-preview')"></span>` : ''}
+      <div class="project-row-actions">
+        <a class="project-use-case role-link" href="?project=${projectSlug(p)}">View<span class="sr-only"> ${p.title}</span></a>
       </div>
     </article>`;
+  }
+
+  function renderProjectDetail(p) {
+    const links = [[p.link, 'Live project'], [p.repo || p.github, 'GitHub'],
+      [p.blog, 'Article'], [p.npm, 'npm package'], [p.details, 'Case study']];
+    const actions = links.filter(([url]) => url).map(([url, label]) =>
+      `<a href="${projectUrl(url)}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`).join('');
+    const image = p.image && !p.image.includes('project-placeholder.svg')
+      ? `<figure class="project-screenshot"><img src="${p.image}" alt="${p.title} screenshot" onerror="this.parentElement.hidden=true"></figure>` : '';
+    return `<div class="project-detail-view">
+      <a class="project-back" href="?view=projects#section-personal">← Back to projects</a>
+      <header class="project-detail-header">
+        <h2 tabindex="-1" id="project-detail-title">${p.title}</h2>
+        <p class="project-date">${[p.date || 'Date not specified', p.status].filter(Boolean).join(' · ')}</p>
+        ${p.summary ? `<p class="project-lede">${md(p.summary)}</p>` : ''}
+      </header>
+      ${p.description ? `<section class="project-detail"><h3>Overview</h3><p>${md(p.description)}</p></section>` : ''}
+      ${p.bullets.length ? `<section class="project-detail"><h3>Engineering & achievements</h3><ul>${p.bullets.map(item => `<li>${md(item)}</li>`).join('')}</ul></section>` : ''}
+      ${p.stack ? `<section class="project-detail"><h3>Skills & technologies</h3>${renderProjectStack(p.stack)}</section>` : ''}
+      ${image}
+      ${actions ? `<section class="project-detail project-detail-links"><h3>Project links</h3>${actions}</section>` : ''}
+    </div>`;
   }
 
   function renderOpensource(entry) {
@@ -895,7 +933,23 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const { personal, client } = parseProjectsMd(await res.text());
       const projects = [...personal, ...client];
-      pEl.innerHTML = projects.map(renderProject).join('') || '<p class="loading-msg">No projects found.</p>';
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('project');
+      const project = projects.find(item => projectSlug(item) === slug);
+      if (slug) {
+        pEl.innerHTML = project ? renderProjectDetail(project)
+          : '<a class="project-back" href="?view=projects#section-personal">← Back to projects</a><p>Project not found.</p>';
+        document.title = project ? `${project.title} — Hasitha Sandun Lakshan` : 'Project not found';
+      } else {
+        pEl.innerHTML = projects.map(renderProject).join('') || '<p class="loading-msg">No projects found.</p>';
+      }
+      if (slug || params.get('view') === 'projects') {
+        const section = document.getElementById('section-personal');
+        section.classList.add('is-open');
+        section.querySelector('.section-toggle').setAttribute('aria-expanded', 'true');
+        section.querySelector('.section-chevron').textContent = '−';
+        document.querySelector('[data-target="section-personal"]').click();
+      }
       initScrollExperience();
     } catch (err) {
       pEl.innerHTML = `<p class="loading-msg">

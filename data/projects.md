@@ -4,7 +4,7 @@
  HOW TO ADD / EDIT A PROJECT
  ───────────────────────────
  REQUIRED: title (## line)
- OPTIONAL: role, date, stack, link, repo, image, status
+ OPTIONAL: category, summary, role, date, stack, link, repo, image, status
 
  image path is relative to the portfolio root, e.g.:
    image: images/projects/myproject.png
@@ -14,25 +14,31 @@
 -->
 
 ## Agenda Online — Multi-Tenant Appointment Booking Platform
+category: Full-stack Engineering
+summary: Multi-tenant appointment booking with conflict-aware scheduling, subscriptions, and automated reminders.
 role: Full-stack Engineer
 date: Jan 2026 – Jun 2026
 stack: Next.js · TypeScript · PostgreSQL · Supabase · GitHub Actions · Vercel · Stripe · Twilio
-link: [https://www.agenda-online.it/](https://www.agenda-online.it/)
+link: https://www.agenda-online.it/
 image: images/projects/agenda-online.png
 
-- Architected a multi-tenant appointment booking platform with a **bitmask-based scheduling engine** for availability and slot-conflict checks.
+Agenda brings booking, subscriptions, and automated appointment communication into one workspace for service businesses. The project focused on keeping scheduling fast while isolating every business account’s data.
+
+- Architected a multi-tenant appointment booking platform with a **bitmask-based scheduling engine** for availability and slot-conflict checks. Represented 24-hour availability windows as binary sequences for constant-time slot-conflict checks.
 - Designed the PostgreSQL/Supabase data model with **Row Level Security and RPC-based operations** for tenant isolation and transactional workflows.
 - Built **GitHub Actions workflows** for pull-request preview deployments, staging and production deployments, and Supabase database migrations.
 - Added PR-level migration validation by reconstructing the production database baseline locally before applying pending migrations.
-- Integrated Stripe subscription billing and Twilio reminders, with scheduled background workflows using **Vercel Cron**.
+- Integrated Stripe subscription billing and Twilio reminders, with scheduled background workflows using **Vercel Cron**. Included proration logic for mid-cycle subscription plan changes and Twilio-powered appointment confirmations.
 
 ---
 
 ## EDelivery.lk — Multi-Tenant Delivery Management Platform
+category: Platform & DevOps Engineering
+summary: Tenant-aware delivery operations with an offline rider app and automated cloud deployments.
 role: Full-stack / DevOps Engineer
 date: Jan 2026 – Mar 2026
 stack: NestJS · Next.js · PostgreSQL/PostGIS · Docker · Docker Compose · GitHub Actions · GHCR · DigitalOcean · Terraform · Ansible · Cloudflare R2
-link: [https://edelivery.lk](https://edelivery.lk)
+link: https://edelivery.lk
 image: images/projects/edelivery.png
 
 - Built a tenant-aware delivery platform with workflows for riders, merchants, and administrators, together with an **offline-capable rider PWA** for unreliable network conditions.
@@ -44,6 +50,8 @@ image: images/projects/edelivery.png
 ---
 
 ## Ellaam — Delivery Management & Tracking Platform
+category: Backend & Cloud Engineering
+summary: A delivery and tracking platform combining database automation with reproducible AWS infrastructure.
 role: Full-stack / DevOps Engineer
 stack: TypeScript · Node.js · Express · Next.js · PostgreSQL · Supabase · AWS EC2 · ECR · Terraform · Docker · GitHub Actions
 image: images/projects/project-placeholder.svg
@@ -56,6 +64,8 @@ image: images/projects/project-placeholder.svg
 ---
 
 ## SriPage — On-Premises Document Processing Platform
+category: Distributed Systems Engineering
+summary: On-premises document processing with independent workers, asynchronous queues, and local object storage.
 role: Final Year Project
 date: Sep 2026 – Present
 status: In progress
@@ -71,6 +81,8 @@ image: images/projects/project-placeholder.svg
 ---
 
 ## DevOps Home Lab — Linux Infrastructure & Automation
+category: Infrastructure & Automation
+summary: A Linux lab for infrastructure provisioning, automated deployments, load balancing, and observability.
 role: DevOps Home Lab
 status: Ongoing
 stack: Ubuntu · Terraform · Ansible · Docker · GitLab · HAProxy · Prometheus · Grafana
@@ -84,11 +96,13 @@ image: images/projects/project-placeholder.svg
 ---
 
 ## opensource-showcase — npm v0.1.7
+category: Developer Tools
+summary: An npm CLI that turns merged GitHub pull requests into a structured open-source contribution showcase.
 role: Open-source Maintainer
 date: Jan 2026 – Present
 stack: Node.js (ESM) · Octokit · Inquirer.js · Chalk · Ora · Conf
-repo: [https://github.com/hasithasandunlakshan/opensource-showcase](https://github.com/hasithasandunlakshan/opensource-showcase)
-npm: [https://www.npmjs.com/package/opensource-showcase](https://www.npmjs.com/package/opensource-showcase)
+repo: https://github.com/hasithasandunlakshan/opensource-showcase
+npm: https://www.npmjs.com/package/opensource-showcase
 image: images/projects/opensource-showcase.png
 
 - Built and published an npm CLI that scans a GitHub account's merged pull requests and generates structured `contributions.json` data and a static profile page.
@@ -97,10 +111,12 @@ image: images/projects/opensource-showcase.png
 ---
 
 ## Open Source Contributions — Supabase & AsyncAPI
+category: Open-source Engineering
+summary: Contributions to Supabase and AsyncAPI spanning rendering performance, accessibility, and web interactions.
 role: Open-source Contributor
 date: 2026 – Present
 stack: TypeScript · React · Web APIs
-repo: [https://hasithasandunlakshan.github.io/.opensource/](https://hasithasandunlakshan.github.io/.opensource/)
+repo: https://hasithasandunlakshan.github.io/.opensource/
 image: images/projects/project-placeholder.svg
 
 - Contributed **32 merged pull requests** across Supabase and AsyncAPI projects.
@@ -110,10 +126,12 @@ image: images/projects/project-placeholder.svg
 ---
 
 ## MSRA — Medical Exam Prep Platform
+category: Full-stack Engineering
+summary: An exam preparation platform with quiz purchases, attempt reviews, and question discussions.
 role: Full-stack Engineer
 date: Apr 2025 – May 2025
 stack: Next.js · MongoDB · TypeScript · Tailwind CSS
-link: [https://www.acemsra.com/](https://www.acemsra.com/)
+link: https://www.acemsra.com/
 image: images/projects/msra_0.png
 
 - Built a full-stack exam preparation platform with registration, quiz purchases, attempt review, and question discussions.
@@ -122,10 +140,12 @@ image: images/projects/msra_0.png
 ---
 
 ## Single-Vendor E-Commerce Platform
+category: Database Engineering
+summary: An e-commerce backend built around a normalized MySQL database and transactional workflows.
 role: Backend Engineer
 date: Jun 2024 – Nov 2024
 stack: Next.js · MySQL · Tailwind CSS
-repo: [https://github.com/hasithasandunlakshan/DATABASE_PROJECT_SEMESTER3-SINGLE_VENDOR_ECOMMERCE-PLATFORM](https://github.com/hasithasandunlakshan/DATABASE_PROJECT_SEMESTER3-SINGLE_VENDOR_ECOMMERCE-PLATFORM)
+repo: https://github.com/hasithasandunlakshan/DATABASE_PROJECT_SEMESTER3-SINGLE_VENDOR_ECOMMERCE-PLATFORM
 image: images/projects/Ecommerce.png
 
 - Designed and implemented a **normalized MySQL database** for a single-vendor e-commerce platform.
@@ -135,22 +155,12 @@ image: images/projects/Ecommerce.png
 
 # Client Work
 
-## HostPilot — Short-Term Rental Booking SaaS
-role: Software Engineer
-status: In progress
-stack: Next.js 15 · Supabase · Stripe · TypeScript
-image: images/projects/project-placeholder.svg
-
-- Designed and developed a multi-tenant SaaS platform for short-term rental hosts to operate direct booking websites outside traditional OTA platforms.
-- Built the frontend using **Next.js 15 Server Components**, with tenant-specific themes and a reusable section registry.
-- Worked across system design, frontend, backend, database, and deployment.
-
----
-
 ## Shilpa Education
+category: Frontend Engineering
+summary: An online learning platform for course guidance, learning paths, quizzes, and educational content.
 role: Full-stack Engineer
 stack: Next.js · Tailwind CSS
-link: [https://shilpa.org/](https://shilpa.org/)
+link: https://shilpa.hasitha.work
 image: images/projects/shilpa.png
 
 - Developed the web application for an online learning platform using Next.js and Tailwind CSS.
@@ -159,9 +169,11 @@ image: images/projects/shilpa.png
 ---
 
 ## Celestia — Event Management System
+category: Full-stack Engineering
+summary: Event management with interactive seat selection, meal pre-orders, and booking administration.
 role: Full-stack Engineer
 stack: Next.js · Stripe · PostgreSQL
-link: [https://celestia25.vercel.app/](https://celestia25.vercel.app/)
+link: https://celestia25.vercel.app/
 image: images/projects/celestia.png
 
 - Built an event management platform with an **interactive seat-selection system** designed to prevent duplicate bookings.

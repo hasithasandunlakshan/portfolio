@@ -76,12 +76,15 @@ location: City
 ```
 
 ### `data/projects.md`
-Personal and client projects.
+Personal and client projects. The showcase numbers entries automatically. Each row opens a dedicated detail view using the same data; keep full descriptions and achievements here. Dates are optional and display as “Date not specified” when absent.
 
 ```markdown
 # Personal Projects
 
 ## Project Name
+category: Full-stack Engineering
+summary: A short one-sentence overview for the numbered showcase.
+role: Software Engineer
 date: Jan 2024 – Jun 2024
 stack: Next.js · TypeScript · PostgreSQL
 link: https://project.com
