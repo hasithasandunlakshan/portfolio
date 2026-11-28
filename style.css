@@ -856,6 +856,7 @@ p.lede {
   position: relative;
   display: grid;
   grid-template-columns: 2rem minmax(0, 1fr);
+  grid-template-areas: "number heading" ". body" ". actions";
   column-gap: 1rem;
   row-gap: 0.75rem;
   padding: 1.5rem 0.5rem;
@@ -866,7 +867,10 @@ p.lede {
   transition: background-color 320ms cubic-bezier(.2,.65,.3,1);
 }
 /* Keep the editorial row; previews occupy a small column beside the text. */
-.project-row.has-preview { grid-template-columns: 2rem minmax(0, 1fr) 136px; }
+.project-row.has-preview {
+  grid-template-columns: 2rem minmax(0, 1fr) 136px;
+  grid-template-areas: "number heading heading" ". body preview" ". actions actions";
+}
 .project-preview {
   display: block;
   overflow: hidden;
@@ -889,7 +893,7 @@ p.lede {
   font-size: 0.78rem;
   line-height: 1.7;
 }
-.project-number { grid-column: 1; grid-row: 1; padding-top: 0.25rem; }
+.project-number { grid-area: number; padding-top: 0.25rem; }
 .project-category { margin: 0 0 0.6rem; letter-spacing: 0.04em; }
 .project-row h3, .project-detail-header h2 {
   margin: 0;
@@ -899,7 +903,7 @@ p.lede {
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
-.project-heading { grid-column: 2 / -1; grid-row: 1; min-width: 0; }
+.project-heading { grid-area: heading; min-width: 0; }
 .project-row h3.project-name {
   margin: 0;
   color: var(--ink);
@@ -956,11 +960,10 @@ p.lede {
 .project-detail-view .project-stack { padding: 0; }
 .project-detail-view .project-stack li { margin: 0; line-height: 1.4; }
 
-.project-row-body { min-width: 0; grid-column: 2; grid-row: 2; }
-.project-row .project-preview { grid-column: 3; grid-row: 2; }
+.project-row-body { grid-area: body; min-width: 0; }
+.project-row .project-preview { grid-area: preview; }
 .project-row-actions {
-  grid-column: 2 / -1;
-  grid-row: 3;
+  grid-area: actions;
   justify-self: end;
   align-self: end;
   margin-top: 0;
@@ -1003,8 +1006,8 @@ p.lede {
     column-gap: 0.75rem;
     padding: 1.25rem 0.25rem;
   }
-  .project-row.has-preview .project-preview { grid-column: 2; grid-row: 3; width: 136px; max-width: 100%; }
-  .project-row.has-preview .project-row-actions { grid-row: 4; }
+  .project-row.has-preview { grid-template-areas: "number heading" ". body" ". preview" ". actions"; }
+  .project-row.has-preview .project-preview { width: 136px; max-width: 100%; }
 }
 @media (max-width: 480px) {
   .project-row, .project-row.has-preview { grid-template-columns: 1.2rem minmax(0, 1fr); column-gap: 0.6rem; }
