@@ -705,9 +705,12 @@
     const subtitle = subtitleParts.join(' — ');
     return `<article class="project-row${hasImage ? ' has-preview' : ''}" aria-labelledby="project-title-${index}">
       <span class="project-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
-      <div class="project-row-body">
-        <h3 id="project-title-${index}">${title}${subtitle ? `<span class="project-subtitle"> — ${subtitle}</span>` : ''}</h3>
+      <div class="project-heading company-header-text">
+        <h3 class="project-name company-name" id="project-title-${index}">${title}</h3>
+        ${subtitle ? `<p class="project-subtitle">${subtitle}</p>` : ''}
         ${p.date || p.status ? `<p class="project-date">${p.date || p.status}</p>` : ''}
+      </div>
+      <div class="project-row-body">
         <p class="project-summary">${summary}</p>
         ${renderProjectStack(p.stack)}
       </div>
