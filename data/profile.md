@@ -4,7 +4,9 @@
 Hasitha Lakshan
 
 ## Role
-Computer Science undergraduate with hands-on experience in system design, backend engineering, cloud infrastructure, CI/CD, and deployment automation across cloud and on-premises environments.
+AWS Certified Solutions Architect – Associate and open-source contributor with hands-on experience in
+system design, cloud computing, infrastructure management, CI/CD, and backend engineering, with a
+growing focus on AI infrastructure management.
 
 ## Location
 Moratuwa, Sri Lanka

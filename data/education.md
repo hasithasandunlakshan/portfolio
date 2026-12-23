@@ -20,3 +20,11 @@ logo: images/UOM.png
 - Faculty of Engineering · Moratuwa, Sri Lanka
 
 ---
+
+## G.C.E. Advanced Level
+institution: Rahula College, Matara
+date: 2018 – 2021
+logo: images/rahula.png
+
+- **Physical Science Stream**
+- 3A Passes, Island Rank: 189

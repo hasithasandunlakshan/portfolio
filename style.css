@@ -5,15 +5,15 @@
    ============================================================ */
 
 :root {
-  --bg:       #F1ECE3;
-  --paper:    #F1ECE3;
-  --profile-border: #555555;
-  --ink:      #1A1A1A;
+  --bg:       #FFFFFF;
+  --paper:    #FFFFFF;
+  --profile-border: #000000;
+  --ink:      #000000;
   --ink-soft: #555555;
   --accent:   #000000;
   --accent-2: #333333;
-  --line:     #E5E2DB;
-  --line-strong: #D1CFC8;
+  --line:     #EAEAEA;
+  --line-strong: #D4D4D4;
   --shadow:   0 24px 70px rgba(0, 0, 0, 0.06);
   --motion-settle: cubic-bezier(.16,1,.3,1);
   --sidebar-w: clamp(270px, 27vw, 330px);
@@ -134,7 +134,7 @@ body {
   overflow: hidden;
   border: 4px solid var(--profile-border);
   background: var(--line);
-  box-shadow: 0 0 0 2px var(--bg), 0 10px 24px rgba(24, 33, 29, 0.12);
+  box-shadow: 0 0 0 2px var(--bg), 0 10px 24px rgba(0, 0, 0, 0.12);
   transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease, transform 0.25s ease;
 }
 
@@ -180,6 +180,118 @@ h1 {
   text-align: left;
 }
 
+.inline-project-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+.inline-project-link:hover { text-decoration-color: currentColor; }
+.inline-project-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.profile-credential {
+  color: #232FBD;
+  font-weight: 600;
+  background: linear-gradient(transparent 58%, #DDE9FF 58%);
+  padding: 0;
+  border-radius: 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.profile-credential { text-decoration: none; }
+.profile-credential img {
+  display: none;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+.profile-credential:hover {
+  color: #182291;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.profile-credential:focus-visible {
+  outline: 2px solid #232FBD;
+  outline-offset: 3px;
+}
+
+.credential-preview {
+  position: fixed;
+  z-index: 2000;
+  width: min(232px, calc(100vw - 24px));
+  padding: 16px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px) scale(0.96);
+  transition: opacity 180ms ease, transform 240ms var(--motion-settle), visibility 180ms;
+}
+.credential-preview.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+.credential-preview img { display: block; width: 100%; height: auto; }
+.recognition-preview { padding: 0; }
+.credential-preview > span {
+  display: block;
+  margin-top: 10px;
+  text-align: center;
+  color: #232FBD;
+  font-size: 0.72rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .credential-preview { transition: none; transform: none; }
+}
+
+.community-recognition {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-bottom: 2rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+.community-recognition > img {
+  display: block;
+  width: clamp(88px, 12vw, 120px);
+  height: auto;
+  flex-shrink: 0;
+}
+.community-recognition-copy { min-width: 0; }
+.community-recognition-label {
+  color: #7040BF;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.community-recognition h2 {
+  margin: 0.4rem 0;
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  line-height: 1.3;
+}
+.community-recognition p {
+  margin: 0 0 0.8rem;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+.community-recognition-link { color: #7040BF; font-size: 0.75rem; }
+.community-recognition:hover .community-recognition-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.community-recognition:focus-visible { outline: 2px solid #7040BF; outline-offset: 4px; }
+
 /* Vertical contact links in sidebar */
 .sidebar-links {
   display: flex;
@@ -223,10 +335,98 @@ h1 {
 .social-phone { color: #198754 !important; }
 
 .social-link:hover {
-  box-shadow: 0 8px 18px rgba(24, 33, 29, 0.12);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
 }
 
 /* Freelance credential */
+.freelance-badges {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+}
+.upwork-profile-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #246B12;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.upwork-profile-badge:hover { opacity: 0.75; }
+.upwork-profile-badge img {
+  display: block;
+  width: 82px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.upwork-profile-badge:focus-visible { outline: 2px solid #246B12; outline-offset: 4px; }
+.freelance-badges .upwork-badge { margin: 0; }
+.email-contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  order: 1;
+  flex: 0 0 100%;
+  min-width: 0;
+  margin-top: 0.5rem;
+}
+.sidebar-links .visible-email {
+  width: auto;
+  height: auto;
+  gap: 0.5rem;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.78rem;
+}
+.visible-email svg { width: 16px; height: 16px; flex-shrink: 0; fill: #d34b4b; }
+.visible-email span { overflow-wrap: anywhere; min-width: 0; }
+.email-copy {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.email-copy:hover { color: var(--ink); background: #F3F3F3; }
+.email-copy:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.email-copy.is-copied::after {
+  content: 'Copied';
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  padding: 0.2rem 0.45rem;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 3px;
+  font-size: 0.65rem;
+}
+.sidebar-links .visible-email:hover {
+  background: transparent;
+  transform: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .upwork-badge {
   display: flex;
   align-items: center;
@@ -458,7 +658,7 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  box-shadow: 0 8px 22px rgba(23, 32, 27, 0.12);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
   transition: all 0.3s;
 }
 
@@ -941,7 +1141,7 @@ p.lede {
   padding: 0.15rem 0.6rem;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: rgba(26, 26, 26, 0.035);
+  background: rgba(0, 0, 0, 0.035);
   color: var(--ink-soft);
   font-family: 'Inter', -apple-system, sans-serif;
   font-size: 0.72rem;
@@ -952,8 +1152,8 @@ p.lede {
 }
 @media (hover: hover) and (pointer: fine) {
   .project-stack li:hover {
-    background-color: #1a1a1a;
-    border-color: #1a1a1a;
+    background-color: var(--ink);
+    border-color: var(--ink);
     color: #ffffff;
   }
 }
@@ -975,10 +1175,10 @@ p.lede {
 }
 .project-row-actions .role-link { margin-top: 0; }
 @media (hover: hover) and (pointer: fine) {
-  .project-row:hover { background-color: rgba(75, 55, 30, 0.025); }
+  .project-row:hover { background-color: rgba(0, 0, 0, 0.025); }
   .project-row:hover .project-thumbnail { transform: scale(1.025); }
 }
-.project-row:has(:focus-visible) { background-color: rgba(75, 55, 30, 0.025); }
+.project-row:has(:focus-visible) { background-color: rgba(0, 0, 0, 0.025); }
 .project-row-actions a:focus-visible, .project-back:focus-visible, .project-detail-links a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
@@ -1224,7 +1424,7 @@ p.lede {
   gap: 4px;
   height: fit-content;
   padding: 3px 9px 3px 8px;
-  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+  background: var(--ink);
   border-radius: 20px;
   color: #fff;
   font-family: 'IBM Plex Mono', monospace;
@@ -1233,7 +1433,7 @@ p.lede {
   white-space: nowrap;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  box-shadow: 0 1px 4px rgba(124, 58, 237, 0.35);
+  box-shadow: none;
 }
 
 /* Tiny git-merge icon inside the badge */
@@ -1881,4 +2081,29 @@ code {
 
 @media (min-width: 901px) {
   .panel-stage { overflow: hidden; }
+}
+
+/* Emphasize reading text without changing its width or line breaks. */
+@media (hover: hover) and (pointer: fine) {
+  :is(#profile-role, p.lede, .entry li, .role-content li, .project-summary,
+      .project-lede, .project-detail p, .project-detail li,
+      .os-desc, .skill-values) {
+    text-shadow: 0 0 0 transparent;
+    transition: color 280ms ease, text-shadow 280ms ease;
+  }
+
+  :is(#profile-role, p.lede, .entry li, .role-content li, .project-summary,
+      .project-lede, .project-detail p, .project-detail li,
+      .os-desc, .skill-values):hover {
+    color: #8A6534;
+    text-shadow: 0.3px 0 0 currentColor, -0.3px 0 0 currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(#profile-role, p.lede, .entry li, .role-content li, .project-summary,
+      .project-lede, .project-detail p, .project-detail li,
+      .os-desc, .skill-values) {
+    transition: none;
+  }
 }

@@ -38,13 +38,14 @@ logo: images/tortil_logo.jpeg
 
 ---
 
-## Undergraduate Teaching Assistant – Database Systems
-company: UOMCSE
+## Visiting Instructor – Database Systems
+company: Department of Computer Science and Engineering, University of Moratuwa
 date: Jul 2026 – Present
 location: Colombo
-logo: images/UOMCSE.png
+logo: images/cse_logo.png
 
-- Assisted students with database design, SQL, normalization, and database practical work.
+- Assisted students with database design, SQL, normalization, and practical exercises.
+- Evaluated lab work, SRS documents, and ER diagrams, and assisted in viva examinations.
 
 ---
 
@@ -56,6 +57,6 @@ logo: images/BusyLab-logo.png
 link: https://drive.google.com/file/d/1JYL59a_D_3O1WCLEyeTVwqfBfwOvqiZB/view?usp=drive_link
 
 - Worked directly with international clients to gather requirements and deliver production-ready applications.
-- Designed and developed **Travel Match**, **Montefusco**, and **HostPilot** end to end, covering system design, frontend, backend, database, and deployment.
+- Designed and developed **[Travel Match](https://travelmatch.fun/)**, **[Montefusco](https://www.montefusco.online/)**, and **[Agenda Online](https://www.agenda-online.it/)** end to end, covering system design, frontend, backend, database, and deployment.
 
 ---

@@ -39,14 +39,18 @@
       <div class="profile-details"><div class="profile-details-inner">
       <p id="profile-role" class="role">Computer Science undergraduate with hands-on experience in system design, backend engineering, cloud infrastructure, CI/CD, and deployment automation across cloud and on-premises environments.</p>
 
+
       <nav id="sidebar-links" class="sidebar-links" aria-label="Contact links">
         <span class="contact-placeholder" role="status" aria-label="Loading contact links"></span>
       </nav>
 
+      <div class="freelance-badges">
+      <a class="upwork-profile-badge" href="https://www.upwork.com/freelancers/~0116f92ee2985d058a" target="_blank" rel="noopener noreferrer" aria-label="View my Upwork profile (opens in a new tab)"><img src="images/upwork.svg" width="82" height="23" alt="Upwork"></a>
       <a class="upwork-badge" href="https://www.upwork.com/freelancers/~0116f92ee2985d058a" target="_blank" rel="noopener noreferrer" aria-label="Rising Talent — view my Upwork profile (opens in a new tab)">
         <img src="images/upwork-rising-talent.svg" width="28" height="28" alt="">
         <span>Rising Talent</span>
       </a>
+      </div>
 
       <div id="sidebar-skills" class="sidebar-skills">
         <div class="content-placeholder" role="status" aria-label="Loading content"></div>
@@ -108,6 +112,15 @@
       </button>
       <div class="section-content" id="os-content">
         <div class="os-content-inner">
+          <a class="community-recognition" href="https://www.asyncapi.com/community/stars/2026/cards/hasitha" target="_blank" rel="noopener noreferrer" aria-label="AsyncAPI Stars 2026 — view recognition card (opens in a new tab)">
+            <img src="images/asyncapi-star-2026-hasitha.png" alt="Hasitha's AsyncAPI Stars 2026 recognition card" width="120" height="152" loading="lazy">
+            <div class="community-recognition-copy">
+              <span class="community-recognition-label">Community recognition</span>
+              <h2>AsyncAPI Stars 2026</h2>
+              <p>Recognized as an AsyncAPI Community Champion.</p>
+              <span class="community-recognition-link">View recognition card <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
           <div id="os-list" class="os-list">
             <div class="content-placeholder" role="status" aria-label="Loading content"></div>
           </div>
@@ -397,7 +410,7 @@
         continue;
       }
       if (!currentKey || !raw.trim()) continue;
-      profile[currentKey] = raw.trim();
+      profile[currentKey] = [profile[currentKey], raw.trim()].filter(Boolean).join(' ');
     }
     return profile;
   }
@@ -566,9 +579,10 @@
     return data;
   }
 
-  // Inline markdown: **bold** and `code`
+  // Inline markdown: links, **bold**, and `code`.
   function md(t) {
     return t
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a class="inline-project-link" href="$2" target="_blank" rel="noopener noreferrer">$1<span class="sr-only"> (opens in a new tab)</span></a>')
       .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
       .replace(/`(.*?)`/g,       '<code>$1</code>');
   }
@@ -809,6 +823,54 @@
     }</div>`;
   }
 
+  // Keep recognition badges visible and reveal larger previews on hover or focus.
+  function attachBadgePreview(selector, maxWidth, fallbackRatio, captionText) {
+    const link = document.querySelector(selector);
+    if (!link) return;
+    const image = link.querySelector('img');
+    const preview = document.createElement('div');
+    preview.className = 'credential-preview recognition-preview';
+    preview.setAttribute('aria-hidden', 'true');
+    const previewImage = image.cloneNode();
+    previewImage.removeAttribute('loading');
+    preview.append(previewImage);
+    if (captionText) {
+      const caption = document.createElement('span');
+      caption.textContent = captionText;
+      preview.append(caption);
+    }
+    document.body.append(preview);
+    const hide = () => preview.classList.remove('is-visible');
+    const show = () => {
+      const bounds = image.getBoundingClientRect();
+      const ratio = previewImage.naturalWidth && previewImage.naturalHeight
+        ? previewImage.naturalWidth / previewImage.naturalHeight : fallbackRatio;
+      const captionHeight = captionText ? 32 : 0;
+      const width = Math.min(maxWidth, window.innerWidth - 24, Math.max(1, window.innerHeight - 24 - captionHeight) * ratio);
+      const height = width / ratio + captionHeight;
+      const preferredLeft = bounds.right + 20;
+      const left = preferredLeft + width <= window.innerWidth - 12
+        ? preferredLeft : Math.max(12, bounds.left - width - 20);
+      preview.style.width = `${width}px`;
+      preview.style.left = `${left}px`;
+      preview.style.top = `${Math.max(12, Math.min(bounds.top, window.innerHeight - height - 12))}px`;
+      preview.classList.add('is-visible');
+    };
+    link.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') show();
+    });
+    link.addEventListener('pointerleave', hide);
+    link.addEventListener('focus', show);
+    link.addEventListener('blur', hide);
+    link.addEventListener('keydown', event => {
+      if (event.key === 'Escape') hide();
+    });
+    window.addEventListener('scroll', hide, { passive: true, capture: true });
+    window.addEventListener('resize', hide, { passive: true });
+  }
+  attachBadgePreview('.community-recognition', 280, 120 / 152);
+  attachBadgePreview('.upwork-badge', 144, 1, 'Rising Talent · Upwork ↗');
+
   async function loadProfile() {
     try {
       const res = await fetch('data/profile.md');
@@ -823,7 +885,62 @@
         document.getElementById('profile-eyebrow').textContent = profile.eyebrow;
       }
       if (profile.role) {
-        document.getElementById('profile-role').textContent = profile.role;
+        const role = document.getElementById('profile-role');
+        const credential = 'AWS Certified Solutions Architect – Associate';
+        const credentialIndex = profile.role.indexOf(credential);
+        role.textContent = profile.role;
+        if (credentialIndex !== -1) {
+          const highlight = document.createElement('a');
+          highlight.className = 'profile-credential';
+          highlight.href = 'https://www.credly.com/badges/37806cee-b274-4a5a-a077-87a59f86f67b/whatsapp';
+          highlight.target = '_blank';
+          highlight.rel = 'noopener noreferrer';
+          highlight.setAttribute('aria-label', `${credential} — verify on Credly (opens in a new tab)`);
+          highlight.textContent = credential;
+          const badge = document.createElement('img');
+          badge.src = 'images/aws-certified-solutions-architect-associate.png';
+          badge.alt = '';
+          badge.width = 24;
+          badge.height = 24;
+          const preview = document.createElement('div');
+          preview.className = 'credential-preview';
+          preview.setAttribute('aria-hidden', 'true');
+          const previewImage = badge.cloneNode();
+          previewImage.width = 200;
+          previewImage.height = 200;
+          const caption = document.createElement('span');
+          caption.textContent = 'Verify on Credly ↗';
+          preview.append(previewImage, caption);
+          document.body.append(preview);
+          const hidePreview = () => preview.classList.remove('is-visible');
+          const showPreview = () => {
+            const bounds = highlight.getBoundingClientRect();
+            const width = Math.min(232, window.innerWidth - 24);
+            const height = width + 32;
+            const left = Math.max(12, Math.min(bounds.left + bounds.width / 2 - width / 2, window.innerWidth - width - 12));
+            const top = bounds.bottom + height + 12 < window.innerHeight
+              ? bounds.bottom + 10 : Math.max(12, bounds.top - height - 10);
+            preview.style.left = `${left}px`;
+            preview.style.top = `${top}px`;
+            preview.classList.add('is-visible');
+          };
+          highlight.addEventListener('pointerenter', event => {
+            if (event.pointerType === 'mouse') showPreview();
+          });
+          highlight.addEventListener('pointerleave', hidePreview);
+          highlight.addEventListener('focus', showPreview);
+          highlight.addEventListener('blur', hidePreview);
+          highlight.addEventListener('keydown', event => {
+            if (event.key === 'Escape') hidePreview();
+          });
+          window.addEventListener('scroll', hidePreview, { passive: true, capture: true });
+          window.addEventListener('resize', hidePreview, { passive: true });
+          role.replaceChildren(
+            document.createTextNode(profile.role.slice(0, credentialIndex)),
+            highlight,
+            document.createTextNode(profile.role.slice(credentialIndex + credential.length))
+          );
+        }
       }
       if (profile.location) {
         document.getElementById('sidebar-location').textContent = `📍 ${profile.location}`;
@@ -856,7 +973,7 @@
       const contacts = parseContactMd(await res.text());
 
 
-      const contactHTML = contacts.map(c => {
+      const contactHTML = contacts.filter(c => !c.label.toLowerCase().includes('upwork')).map(c => {
         const isEmail = c.value.includes('@');
         const isPhone = c.value.startsWith('+') || /^\d/.test(c.value);
         const isUrl = c.value.startsWith('http');
@@ -877,6 +994,10 @@
         else if (label.includes('email')) icon = icons.email;
         else if (label.includes('phone')) icon = icons.phone;
 
+        if (isEmail) {
+          return `<div class="email-contact"><a class="visible-email" href="${href}">${icons.email}<span>${c.value}</span></a><button class="email-copy" type="button" aria-label="Copy email address" title="Copy email address"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h4"/></svg></button><span class="sr-only email-copy-status" role="status"></span></div>`;
+        }
+
         const accessibleLabel = isUrl ? c.label : `${c.label}: ${c.value}`;
         const iconClass = label.includes('github') ? 'social-github' :
           label.includes('linkedin') ? 'social-linkedin' :
@@ -893,6 +1014,27 @@
       }).join('');
 
       linksEl.innerHTML = contactHTML;
+      const copyEmail = linksEl.querySelector('.email-copy');
+      copyEmail?.addEventListener('click', async () => {
+        const email = contacts.find(contact => contact.value.includes('@'))?.value;
+        const status = linksEl.querySelector('.email-copy-status');
+        try {
+          await navigator.clipboard.writeText(email);
+          status.textContent = 'Email address copied';
+          copyEmail.setAttribute('aria-label', 'Email address copied');
+          copyEmail.title = 'Copied!';
+          copyEmail.classList.add('is-copied');
+          clearTimeout(copyEmail.resetTimer);
+          copyEmail.resetTimer = setTimeout(() => {
+            copyEmail.classList.remove('is-copied');
+            copyEmail.setAttribute('aria-label', 'Copy email address');
+            copyEmail.title = 'Copy email address';
+            status.textContent = '';
+          }, 1800);
+        } catch {
+          status.textContent = 'Could not copy. Select the email address to copy it manually.';
+        }
+      });
 
     } catch (err) {
       linksEl.innerHTML = '<span class="loading-msg" style="font-size:0.75rem;">// Could not load contacts</span>';
