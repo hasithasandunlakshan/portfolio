@@ -1,19 +1,19 @@
 # Skills
 
-## Languages
-JavaScript, TypeScript, Java, SQL
+## Cloud & Infrastructure
+AWS, Linux, Terraform, Ansible
 
-## Frontend
-React, Next.js, React Native
+## Containerization & CI/CD
+Docker, GitHub Actions, GitLab CI/CD, GHCR, Jenkins
 
-## Backend
-Spring Boot, NestJS, Express.js, FastAPI
+## Monitoring
+Prometheus, Grafana
 
 ## Databases
-PostgreSQL, MySQL, MongoDB, Supabase, Firebase
+PostgreSQL/PostGIS, Supabase, MySQL, MongoDB
 
-## Cloud & DevOps
-Docker, GitHub Actions, AWS, DigitalOcean, Terraform, GHCR
+## Programming Languages
+Java, TypeScript, JavaScript
 
-## Tools
-Git, Stripe, Twilio
+## Backend Frameworks & Technologies
+Spring Boot, NestJS, Node.js, Express.js
